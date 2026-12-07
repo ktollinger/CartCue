@@ -44,6 +44,8 @@ fun NavGraphBuilder.groceryListNestedNavigation(
     arguments = listOf(
         navArgument(GROCERY_LIST_ID_ARG) {
             type = NavType.StringType
+            nullable = true
+            defaultValue = defaultGroceryListId
         }
     )
 ) {
