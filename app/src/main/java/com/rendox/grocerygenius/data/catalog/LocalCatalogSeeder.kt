@@ -45,8 +45,11 @@ class LocalCatalogSeeder @Inject constructor(
 
             seedIcons()
             val lang = if (Locale.getDefault().language == "cs") "cs" else "en"
-            seedCategories(lang)
+            val categoryIds = seedCategories(lang)
             seedProducts(lang)
+            if (categoryIds.isNotEmpty()) {
+                categoryDao.deleteUnusedCategoriesNotIn(categoryIds)
+            }
 
             changeListVersionsDataSource.updateChangeListVersion {
                 copy(
@@ -78,7 +81,7 @@ class LocalCatalogSeeder @Inject constructor(
         }
     }
 
-    private suspend fun seedCategories(lang: String) {
+    private suspend fun seedCategories(lang: String): List<String> {
         val listType = Types.newParameterizedType(List::class.java, CategoryAsset::class.java)
         val adapter = moshi.adapter<List<CategoryAsset>>(listType)
         val categories = jsonAssetDecoder.decodeFromFile(adapter, "catalog/$lang/categories.json")
@@ -87,6 +90,7 @@ class LocalCatalogSeeder @Inject constructor(
         if (categories.isNotEmpty()) {
             categoryDao.upsertCategories(categories.map { it.asEntity() })
         }
+        return categories.map { it.id }
     }
 
     private suspend fun seedProducts(lang: String) {
@@ -97,11 +101,12 @@ class LocalCatalogSeeder @Inject constructor(
             ?: emptyList()
         if (products.isNotEmpty()) {
             productDao.upsertProducts(products.map { it.asEntity() })
+            productDao.deleteUnusedDefaultProductsNotIn(products.map { it.id })
         }
     }
 
     companion object {
-        const val CATALOG_VERSION = 1
+        const val CATALOG_VERSION = 2
         private const val ICONS_ASSET_DIR = "icons"
     }
 }

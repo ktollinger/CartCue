@@ -31,4 +31,13 @@ interface CategoryDao {
         """
     )
     suspend fun deleteCategories(ids: List<String>)
+
+    @Query(
+        """
+            DELETE FROM CategoryEntity
+            WHERE id NOT IN (:keepIds)
+            AND id NOT IN (SELECT categoryId FROM ProductEntity WHERE categoryId IS NOT NULL)
+        """
+    )
+    suspend fun deleteUnusedCategoriesNotIn(keepIds: List<String>)
 }

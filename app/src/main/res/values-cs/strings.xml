@@ -77,5 +77,6 @@
     <!-- Notifications -->
     <string name="sync_work_notification_channel_name">Synchronization</string>
     <string name="sync_work_notification_channel_description">Periodic synchronization of grocery database.</string>
+    <string name="add_grocery_recent_suggestions_title">Naposledy kupované</string>
     <string name="sync_work_notification_title">Syncing your groceries</string>
 </resources>

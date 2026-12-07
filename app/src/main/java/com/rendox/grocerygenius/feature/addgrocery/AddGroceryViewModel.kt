@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rendox.grocerygenius.data.grocery.GroceryRepository
 import com.rendox.grocerygenius.data.product.ProductRepository
+import com.rendox.grocerygenius.data.search.normalizeForSearch
 import com.rendox.grocerygenius.model.Grocery
 import com.rendox.grocerygenius.model.Product
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -115,16 +116,11 @@ class AddGroceryViewModel @Inject constructor(
 
     private fun updateSearchResults(searchQuery: String) {
         viewModelScope.launch {
-            val searchResults = productRepository.getProductsByName("%$searchQuery%")
-                .sortedWith(
-                    compareBy(
-                        { !it.name.startsWith(searchQuery, ignoreCase = true) },
-                        { it.name }
-                    )
-                )
+            val normalizedQuery = searchQuery.normalizeForSearch()
+            val searchResults = productRepository.getProductsByName(searchQuery)
 
             val isPerfectMatch =
-                searchResults.firstOrNull()?.name.equals(searchQuery, ignoreCase = true)
+                searchResults.firstOrNull()?.name?.normalizeForSearch() == normalizedQuery
 
             val groceries = getGroceries()
             val newResults = searchResults.map { product ->
@@ -199,6 +195,7 @@ class AddGroceryViewModel @Inject constructor(
                     bottomSheetContentType = AddGroceryBottomSheetContentType.RefineItemOptions
                 )
             }
+            loadSuggestions()
         }
         searchQuery = ""
     }
@@ -228,6 +225,7 @@ class AddGroceryViewModel @Inject constructor(
                     bottomSheetContentType = AddGroceryBottomSheetContentType.RefineItemOptions
                 )
             }
+            loadSuggestions()
         }
         searchQuery = ""
     }
@@ -247,6 +245,7 @@ class AddGroceryViewModel @Inject constructor(
             _uiStateFlow.update {
                 it.copy(bottomSheetContentType = AddGroceryBottomSheetContentType.Suggestions)
             }
+            loadSuggestions()
         }
     }
 
@@ -266,6 +265,28 @@ class AddGroceryViewModel @Inject constructor(
         searchQuery = ""
         _uiStateFlow.update {
             it.copy(bottomSheetContentType = AddGroceryBottomSheetContentType.Suggestions)
+        }
+        loadSuggestions()
+    }
+
+    private fun loadSuggestions() {
+        viewModelScope.launch {
+            val recentProducts = productRepository.getRecentProducts(limit = 12)
+            val groceries = getGroceries()
+            val suggestions = recentProducts.map { product ->
+                val correspondingGrocery = groceries.find { it.productId == product.id }
+                Grocery(
+                    productId = product.id,
+                    name = product.name,
+                    purchased = correspondingGrocery?.purchased ?: true,
+                    description = correspondingGrocery?.description,
+                    category = product.category,
+                    purchasedLastModified = correspondingGrocery?.purchasedLastModified
+                        ?: System.currentTimeMillis(),
+                    icon = product.icon
+                )
+            }
+            _uiStateFlow.update { it.copy(suggestedGroceries = suggestions) }
         }
     }
 }

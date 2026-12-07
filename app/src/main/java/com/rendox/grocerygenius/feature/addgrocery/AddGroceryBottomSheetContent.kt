@@ -60,6 +60,7 @@ fun AddGroceryBottomSheetContent(
     customProducts: List<Product>,
     previousGrocery: Grocery?,
     grocerySearchResults: List<Grocery>,
+    suggestedGroceries: List<Grocery> = emptyList(),
     showExtendedContent: Boolean,
     useExpandedPlaceholderText: Boolean,
     showCancelButtonInsteadOfFab: Boolean,
@@ -106,7 +107,24 @@ fun AddGroceryBottomSheetContent(
                     .padding(16.dp)
             ) {
                 when (contentType) {
-                    AddGroceryBottomSheetContentType.Suggestions -> {}
+                    AddGroceryBottomSheetContentType.Suggestions -> {
+                        if (suggestedGroceries.isNotEmpty()) {
+                            Column(modifier = Modifier.fillMaxSize()) {
+                                Text(
+                                    modifier = Modifier.padding(bottom = 12.dp),
+                                    text = stringResource(R.string.add_grocery_recent_suggestions_title),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                SearchResults(
+                                    grocerySearchResults = suggestedGroceries,
+                                    onGrocerySearchResultClick = onGrocerySearchResultClick,
+                                    customProducts = emptyList(),
+                                    onCustomProductClick = {}
+                                )
+                            }
+                        }
+                    }
 
                     AddGroceryBottomSheetContentType.SearchResults -> {
                         SearchResults(

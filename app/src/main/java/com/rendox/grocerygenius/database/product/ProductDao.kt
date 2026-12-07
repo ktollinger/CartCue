@@ -170,4 +170,54 @@ abstract class ProductDao {
         """
     )
     abstract suspend fun deleteProductsByIds(ids: List<String>)
+
+    @Query(
+        """
+            DELETE FROM ProductEntity
+            WHERE isDefault = 1
+            AND id NOT IN (:keepIds)
+            AND id NOT IN (SELECT productId FROM GroceryEntity)
+        """
+    )
+    abstract suspend fun deleteUnusedDefaultProductsNotIn(keepIds: List<String>)
+
+    @Query(
+        """
+        SELECT
+            product.id,
+            product.name,
+            icon.uniqueFileName as iconId,
+            icon.filePath as iconFilePath,
+            category.id as categoryId,
+            category.name as categoryName,
+            category.sortingPriority as categorySortingPriority,
+            product.isDefault
+        FROM ProductEntity product
+        LEFT JOIN CategoryEntity category ON product.categoryId = category.id
+        LEFT JOIN IconEntity icon ON product.iconFileName = icon.uniqueFileName
+        """
+    )
+    abstract suspend fun getAllProducts(): List<CombinedProduct>
+
+    @Query(
+        """
+        SELECT
+            product.id,
+            product.name,
+            icon.uniqueFileName as iconId,
+            icon.filePath as iconFilePath,
+            category.id as categoryId,
+            category.name as categoryName,
+            category.sortingPriority as categorySortingPriority,
+            product.isDefault
+        FROM ProductEntity product
+        INNER JOIN GroceryEntity grocery ON product.id = grocery.productId
+        LEFT JOIN CategoryEntity category ON product.categoryId = category.id
+        LEFT JOIN IconEntity icon ON product.iconFileName = icon.uniqueFileName
+        GROUP BY product.id
+        ORDER BY COUNT(grocery.productId) DESC, MAX(grocery.purchasedLastModified) DESC
+        LIMIT :limit
+        """
+    )
+    abstract suspend fun getRecentProducts(limit: Int): List<CombinedProduct>
 }

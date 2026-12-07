@@ -2,6 +2,7 @@ package com.rendox.grocerygenius.data.product
 
 import com.rendox.grocerygenius.data.model.asEntity
 import com.rendox.grocerygenius.data.model.asExternalModel
+import com.rendox.grocerygenius.data.search.normalizeForSearch
 import com.rendox.grocerygenius.database.product.ProductDao
 import com.rendox.grocerygenius.model.Product
 import javax.inject.Inject
@@ -24,10 +25,21 @@ class ProductRepositoryImpl @Inject constructor(
             products.map { it.asExternalModel() }
         }
 
-    override suspend fun getProductsByName(name: String): List<Product> =
-        productDao.getProductsByName(name).map { combinedProduct ->
-            combinedProduct.asExternalModel()
-        }
+    override suspend fun getProductsByName(name: String): List<Product> {
+        val normalizedQuery = name.trim().removePrefix("%").removeSuffix("%").normalizeForSearch()
+        if (normalizedQuery.isEmpty()) return emptyList()
+        return productDao.getAllProducts()
+            .asSequence()
+            .map { it.asExternalModel() }
+            .filter { it.name.normalizeForSearch().contains(normalizedQuery) }
+            .sortedWith(
+                compareBy(
+                    { !it.name.normalizeForSearch().startsWith(normalizedQuery) },
+                    { it.name.normalizeForSearch() }
+                )
+            )
+            .toList()
+    }
 
     override suspend fun updateProductCategory(
         productId: String,
@@ -47,8 +59,33 @@ class ProductRepositoryImpl @Inject constructor(
         productDao.deleteProductById(productId)
     }
 
-    override suspend fun getProductsByKeywords(keywords: List<String>): List<Product> =
-        productDao.getProductsByKeywords(keywords).map {
-            it.asExternalModel()
-        }
+    override suspend fun getProductsByKeywords(keywords: List<String>): List<Product> {
+        val normalizedKeywords = keywords
+            .map { it.normalizeForSearch() }
+            .filter { it.isNotEmpty() }
+            .toSet()
+        if (normalizedKeywords.isEmpty()) return emptyList()
+
+        return productDao.getAllProducts()
+            .asSequence()
+            .map { it.asExternalModel() }
+            .mapNotNull { product ->
+                val productWords = product.name.normalizeForSearch()
+                    .split(" ", "(", ")", ",", "/")
+                    .filter { it.isNotEmpty() }
+                    .toSet()
+                val matchCount = normalizedKeywords.count { it in productWords }
+                if (matchCount > 0) product to matchCount else null
+            }
+            .sortedWith(
+                compareByDescending<Pair<Product, Int>> { it.second }
+                    .thenBy { it.first.name.length }
+            )
+            .map { it.first }
+            .distinctBy { it.icon?.uniqueFileName ?: it.id }
+            .toList()
+    }
+
+    override suspend fun getRecentProducts(limit: Int): List<Product> =
+        productDao.getRecentProducts(limit).map { it.asExternalModel() }
 }

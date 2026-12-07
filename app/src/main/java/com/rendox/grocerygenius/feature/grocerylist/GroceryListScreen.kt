@@ -315,6 +315,7 @@ private fun GroceryListScreen(
                 clearSearchQueryButtonIsShown = addGroceryUiState.clearSearchQueryButtonIsShown,
                 customProducts = addGroceryUiState.customProducts,
                 grocerySearchResults = addGroceryUiState.grocerySearchResults,
+                suggestedGroceries = addGroceryUiState.suggestedGroceries,
                 previousGrocery = addGroceryUiState.previouslyAddedGrocery,
                 showExtendedContent = addGroceryBottomSheetState.showExtendedContent,
                 useExpandedPlaceholderText = addGroceryBottomSheetState.useExpandedPlaceholderText,
