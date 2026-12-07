@@ -221,7 +221,7 @@ private fun IconGrid(
                         Text(
                             modifier = Modifier
                                 .padding(top = 16.dp, bottom = 8.dp)
-                                .animateItemPlacement(),
+                                .animateItem(),
                             text = category.name,
                             style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
                             maxLines = 1,

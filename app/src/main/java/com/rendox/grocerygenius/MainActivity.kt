@@ -3,7 +3,6 @@ package com.rendox.grocerygenius
 import android.annotation.SuppressLint
 import android.content.pm.ActivityInfo
 import android.graphics.Color
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -24,9 +23,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
-import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -61,15 +58,7 @@ class MainActivity : ComponentActivity() {
             uiState == null
         }
 
-        val statusBarLightScrim = ContextCompat.getColor(this, R.color.status_bar_light_scrim)
-
-        if (Build.VERSION.SDK_INT < 23) {
-            WindowCompat.setDecorFitsSystemWindows(window, false)
-            window.statusBarColor = statusBarLightScrim
-            window.navigationBarColor = navBarDarkScrim
-        } else {
-            enableEdgeToEdge()
-        }
+        enableEdgeToEdge()
 
         // app's UI has bottom sheets that don't look good in landscape mode on small screen sizes
         if (resources.configuration.smallestScreenWidthDp < 600) {
@@ -79,30 +68,20 @@ class MainActivity : ComponentActivity() {
         setContent {
             val useDarkTheme = shouldUseDarkTheme(uiState)
             DisposableEffect(useDarkTheme) {
-                if (Build.VERSION.SDK_INT >= 23) {
-                    enableEdgeToEdge(
-                        statusBarStyle = SystemBarStyle.auto(
-                            Color.TRANSPARENT,
-                            Color.TRANSPARENT
-                        ) { useDarkTheme },
-                        navigationBarStyle = SystemBarStyle.auto(
-                            navBarLightScrim,
-                            navBarDarkScrim
-                        ) { useDarkTheme }
-                    )
-                }
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(
+                        Color.TRANSPARENT,
+                        Color.TRANSPARENT
+                    ) { useDarkTheme },
+                    navigationBarStyle = SystemBarStyle.auto(
+                        navBarLightScrim,
+                        navBarDarkScrim
+                    ) { useDarkTheme }
+                )
                 onDispose {}
             }
             LaunchedEffect(useDarkTheme) {
-                if (Build.VERSION.SDK_INT >= 29) {
-                    window.isNavigationBarContrastEnforced = false
-                }
-            }
-            LaunchedEffect(useDarkTheme) {
-                if (Build.VERSION.SDK_INT < 23) {
-                    window.statusBarColor =
-                        if (useDarkTheme) Color.TRANSPARENT else statusBarLightScrim
-                }
+                window.isNavigationBarContrastEnforced = false
             }
 
             uiState?.let { uiState ->

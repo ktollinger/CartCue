@@ -104,7 +104,6 @@ fun GroupedLazyGroceryGrid(
                                 id = when (groceryListPurchaseState) {
                                     GroceryListPurchaseState.SHOPPING_DONE -> R.string.shopping_done_title
                                     GroceryListPurchaseState.LIST_IS_EMPTY -> R.string.empty_grocery_list_title
-                                    else -> throw IllegalStateException()
                                 }
                             ),
                             style = MaterialTheme.typography.titleLarge,
@@ -135,7 +134,7 @@ fun GroupedLazyGroceryGrid(
                         Text(
                             modifier = Modifier
                                 .padding(top = 16.dp, bottom = 8.dp)
-                                .animateItemPlacement(),
+                                .animateItem(),
                             text = stringResource(id = R.string.purchased_groceries_group_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
                             maxLines = 1,
@@ -151,7 +150,7 @@ fun GroupedLazyGroceryGrid(
                     BoxWithConstraints(
                         modifier = Modifier
                             .aspectRatio(1F)
-                            .animateItemPlacement()
+                            .animateItem()
                     ) {
                         val cellWidth = this.maxWidth
                         val cellWidthPx = with(density) { cellWidth.roundToPx() }
