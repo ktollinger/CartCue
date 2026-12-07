@@ -17,7 +17,6 @@ import com.rendox.grocerygenius.feature.dashboardscreen.GROCERY_LISTS_DASHBOARD_
 import com.rendox.grocerygenius.ui.GroceryGeniusTransition
 
 const val GROCERY_LIST_ROUTE = "grocery_list_route"
-const val CATEGORY_ROUTE = "category_route"
 const val GROCERY_LIST_CATEGORY_NESTED_NAV_ROUTE = "grocery_list_category_nested_nav_route"
 const val GROCERY_LIST_ID_ARG = "grocery_list_id_arg"
 const val GROCERY_LIST_CATEGORY_NESTED_NAV_ROUTE_WITH_ARGS =
@@ -53,14 +52,12 @@ fun NavGraphBuilder.groceryListNestedNavigation(
         route = GROCERY_LIST_ROUTE,
         enterTransition = {
             when (initialState.destination.route) {
-                CATEGORY_ROUTE -> GroceryGeniusTransition.SlideInHorizontallyEnterBackward
                 GROCERY_LISTS_DASHBOARD_ROUTE -> GroceryGeniusTransition.SlideInHorizontallyEnterForward
                 else -> EnterTransition.None
             }
         },
         exitTransition = {
             when (targetState.destination.route) {
-                CATEGORY_ROUTE -> GroceryGeniusTransition.SlideOutHorizontallyExitBackward
                 GROCERY_LISTS_DASHBOARD_ROUTE -> GroceryGeniusTransition.SlideOutHorizontallyExitForward
                 else -> ExitTransition.None
             }
@@ -72,26 +69,7 @@ fun NavGraphBuilder.groceryListNestedNavigation(
                 navController,
                 defaultGroceryListId
             ),
-            navigateToCategoryScreen = { navController.navigate(CATEGORY_ROUTE) },
             navigateToIconPicker = navigateToIconPicker
-        )
-    }
-
-    composable(
-        route = CATEGORY_ROUTE,
-        enterTransition = {
-            GroceryGeniusTransition.SlideInHorizontallyEnterForward
-        },
-        exitTransition = {
-            GroceryGeniusTransition.SlideOutHorizontallyExitForward
-        }
-    ) { backStackEntry ->
-        CategoryRoute(
-            navigateBack = { navController.popBackStack() },
-            viewModel = backStackEntry.groceryListCategorySharedViewModel(
-                navController,
-                defaultGroceryListId
-            )
         )
     }
 }

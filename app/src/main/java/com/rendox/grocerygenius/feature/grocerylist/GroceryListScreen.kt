@@ -40,7 +40,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.Edit
@@ -86,7 +85,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.times
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.compose.dropUnlessResumed
 import com.rendox.grocerygenius.R
 import com.rendox.grocerygenius.feature.addgrocery.AddGroceryBottomSheetContent
 import com.rendox.grocerygenius.feature.addgrocery.AddGroceryBottomSheetState
@@ -97,7 +95,6 @@ import com.rendox.grocerygenius.feature.addgrocery.rememberAddGroceryBottomSheet
 import com.rendox.grocerygenius.feature.editgrocery.EditGroceryBottomSheet
 import com.rendox.grocerygenius.feature.editgrocery.EditGroceryUiIntent
 import com.rendox.grocerygenius.feature.editgrocery.EditGroceryViewModel
-import com.rendox.grocerygenius.model.Category
 import com.rendox.grocerygenius.model.Grocery
 import com.rendox.grocerygenius.model.GroceryGeniusColorScheme
 import com.rendox.grocerygenius.ui.components.BottomSheetDragHandle
@@ -126,7 +123,6 @@ fun GroceryListRoute(
     groceryListViewModel: GroceryListViewModel = hiltViewModel(),
     addGroceryViewModel: AddGroceryViewModel = hiltViewModel(),
     navigateBack: () -> Unit,
-    navigateToCategoryScreen: () -> Unit,
     navigateToIconPicker: (String, String) -> Unit
 ) {
     val groceryGroups by groceryListViewModel.groceryGroupsFlow.collectAsStateWithLifecycle()
@@ -135,20 +131,11 @@ fun GroceryListRoute(
     val openedGroceryListId = groceryListViewModel.openedGroceryListId
     val groceryListEditModeIsEnabled by groceryListViewModel.groceryListEditModeIsEnabledFlow
         .collectAsStateWithLifecycle()
-    val categories by groceryListViewModel.categoriesFlow.collectAsStateWithLifecycle()
-    val navigateToCategoryScreenEvent by groceryListViewModel.navigateToCategoryScreenEvent
-        .collectAsStateWithLifecycle()
     val groceryListPurchaseState by groceryListViewModel.groceryListPurchaseStateFlow.collectAsStateWithLifecycle()
     val scrollUpEvent by groceryListViewModel.scrollUpEventFlow.collectAsStateWithLifecycle()
 
     ObserveUiEvent(closeGroceryListScreenEvent) {
         navigateBack()
-    }
-    val navigateToCategoryScreenSafely = dropUnlessResumed {
-        navigateToCategoryScreen()
-    }
-    ObserveUiEvent(navigateToCategoryScreenEvent) {
-        navigateToCategoryScreenSafely()
     }
 
     val addBottomSheetState = rememberStandardBottomSheetState()
@@ -193,12 +180,6 @@ fun GroceryListRoute(
         onAddGroceryUiIntent = addGroceryViewModel::onIntent,
         addGroceryUiState = addGroceryUiState,
         groceryListEditModeIsEnabled = groceryListEditModeIsEnabled,
-        categories = categories,
-        navigateToCategoryScreen = { categoryId ->
-            groceryListViewModel.onIntent(
-                GroceryListsUiIntent.OnNavigateToCategoryScreen(categoryId)
-            )
-        },
         groceryListPurchaseState = groceryListPurchaseState
     )
 
@@ -245,14 +226,12 @@ private fun GroceryListScreen(
     groceryListEditModeIsEnabled: Boolean = false,
     scrimIsShown: Boolean = false,
     toolbarIsHidden: Boolean = false,
-    categories: List<Category>? = emptyList(),
     groceryListPurchaseState: GroceryListPurchaseState,
     scrollUpEvent: UiEvent<Unit>? = null,
     navigateBack: () -> Unit = {},
     onGroceryListUiIntent: (GroceryListsUiIntent) -> Unit = {},
     onAddGroceryUiIntent: (AddGroceryUiIntent) -> Unit = {},
-    showEditGroceryBottomSheet: (String) -> Unit = {},
-    navigateToCategoryScreen: (String?) -> Unit = {}
+    showEditGroceryBottomSheet: (String) -> Unit = {}
 ) {
     val toolbarHeightRange = with(LocalDensity.current) {
         TopAppBarSmallHeight.roundToPx()..TopAppBarMediumHeight.roundToPx()
@@ -375,7 +354,7 @@ private fun GroceryListScreen(
                 }
             )
 
-            if (groceryGroups != null && categories != null) {
+            if (groceryGroups != null) {
                 GroceryGrid(
                     modifier = Modifier.fillMaxSize(),
                     groceryGroups = groceryGroups,
@@ -384,12 +363,10 @@ private fun GroceryListScreen(
                             GroceryListsUiIntent.OnGroceryItemClick(it)
                         )
                     },
-                    categories = categories,
                     onGroceryLongClick = {
                         showEditGroceryBottomSheet(it.productId)
                     },
                     lazyGridState = lazyGridState,
-                    onCategoryItemClick = navigateToCategoryScreen,
                     groceryListPurchaseState = groceryListPurchaseState,
                     scrollUpEvent = scrollUpEvent
                 )
@@ -571,12 +548,10 @@ private fun GroceryGrid(
     modifier: Modifier = Modifier,
     groceryGroups: List<GroceryGroup>,
     lazyGridState: LazyGridState,
-    categories: List<Category>,
     groceryListPurchaseState: GroceryListPurchaseState,
     scrollUpEvent: UiEvent<Unit>?,
     onGroceryClick: (Grocery) -> Unit,
-    onGroceryLongClick: (Grocery) -> Unit,
-    onCategoryItemClick: (String?) -> Unit
+    onGroceryLongClick: (Grocery) -> Unit
 ) {
     val context = LocalContext.current
 
@@ -615,54 +590,9 @@ private fun GroceryGrid(
             bottom = 16.dp
         ),
         lazyGridState = lazyGridState,
-        numOfAdditionalItems = categories.size + 1,
+        numOfAdditionalItems = 0,
         groceryListPurchaseState = groceryListPurchaseState,
-        additionalItems = {
-            val categoryContentType = "Category"
-            val spacerContentType = "SpacerBetweenListAndCategories"
-            item(
-                key = spacerContentType,
-                contentType = spacerContentType,
-                span = { GridItemSpan(maxLineSpan) }
-            ) {
-                Spacer(modifier = Modifier.height(16.dp))
-            }
-            items(
-                count = categories.size,
-                key = { index -> categories[index].id },
-                contentType = { categoryContentType },
-                span = { GridItemSpan(maxLineSpan) }
-            ) { index ->
-                CategoryItem(
-                    modifier = Modifier
-                        .clip(
-                            shape = RoundedCornerShape(
-                                topStart = if (index == 0) GroceryItemRounding else 0.dp,
-                                topEnd = if (index == 0) GroceryItemRounding else 0.dp
-                            )
-                        )
-                        .clickable { onCategoryItemClick(categories[index].id) },
-                    name = categories[index].name
-                )
-            }
-            item(
-                key = "CustomCategory",
-                span = { GridItemSpan(maxLineSpan) },
-                contentType = { categoryContentType }
-            ) {
-                CategoryItem(
-                    modifier = Modifier
-                        .clip(
-                            shape = RoundedCornerShape(
-                                bottomStart = GroceryItemRounding,
-                                bottomEnd = GroceryItemRounding
-                            )
-                        )
-                        .clickable { onCategoryItemClick(null) },
-                    name = stringResource(R.string.custom_category_title)
-                )
-            }
-        }
+        additionalItems = {}
     )
 }
 
@@ -688,31 +618,6 @@ val sampleGroceryGroups = listOf(
         }
     )
 )
-
-@Composable
-private fun CategoryItem(
-    modifier: Modifier = Modifier,
-    name: String
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(color = MaterialTheme.colorScheme.secondaryContainer),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(
-            modifier = Modifier
-                .padding(16.dp)
-                .weight(1F),
-            text = name
-        )
-        Icon(
-            modifier = Modifier.padding(end = 16.dp),
-            imageVector = Icons.AutoMirrored.Default.KeyboardArrowRight,
-            contentDescription = stringResource(R.string.forward)
-        )
-    }
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview
