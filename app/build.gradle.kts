@@ -1,21 +1,24 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlin)
+    alias(libs.plugins.kotlinCompose)
+    alias(libs.plugins.ksp)
     alias(libs.plugins.hiltPlugin)
     alias(libs.plugins.roomPlugin)
-    kotlin("kapt")
     alias(libs.plugins.baselineprofile)
     alias(libs.plugins.ktlint)
 }
 
 android {
     namespace = "com.rendox.grocerygenius"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.rendox.grocerygenius"
         minSdk = 21
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 6
         versionName = "0.1.3"
 
@@ -42,19 +45,13 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = "1.8"
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures {
         compose = true
         viewBinding = true
         buildConfig = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.11"
     }
     packaging {
         resources {
@@ -66,6 +63,12 @@ android {
     }
     room {
         schemaDirectory("$projectDir/schemas")
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
@@ -89,15 +92,13 @@ dependencies {
     implementation(libs.com.google.dagger.hilt.android)
     implementation(libs.androidx.profileinstaller)
     "baselineProfile"(project(":baselineprofile"))
-    kapt(libs.com.google.dagger.hilt.android.compiler)
-    kapt(libs.androidx.hilt.compiler)
+    ksp(libs.com.google.dagger.hilt.android.compiler)
+    ksp(libs.androidx.hilt.compiler)
     implementation(libs.com.google.dagger.hilt.android.testing)
 
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    annotationProcessor(libs.androidx.room.compiler)
-    // noinspection KaptUsageInsteadOfKsp (because hilt requires kapt anyway)
-    kapt(libs.androidx.room.compiler)
+    ksp(libs.androidx.room.compiler)
 
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.hilt.work)
@@ -105,8 +106,7 @@ dependencies {
 
     implementation(libs.com.squareup.moshi)
     implementation(libs.com.squareup.moshi.kotlin)
-    //noinspection KaptUsageInsteadOfKsp
-    kapt(libs.com.squareup.moshi.kotlin.codegen)
+    ksp(libs.com.squareup.moshi.kotlin.codegen)
 
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.io.coil.compose)
@@ -137,8 +137,4 @@ dependencies {
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-}
-
-kapt {
-    correctErrorTypes = true
 }

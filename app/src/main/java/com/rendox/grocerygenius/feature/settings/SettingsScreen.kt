@@ -608,7 +608,7 @@ private fun CategoriesOrderSetting(
             onDismissRequest = { hideBottomSheet() },
             sheetState = bottomSheetState,
             dragHandle = { BottomSheetDragHandle() },
-            windowInsets = WindowInsets(left = 0, top = 0, right = 0, bottom = 0)
+            contentWindowInsets = { WindowInsets(left = 0, top = 0, right = 0, bottom = 0) }
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
