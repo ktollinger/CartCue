@@ -13,6 +13,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Grocery Genius"
+rootProject.name = "CartCue"
 include(":app")
 include(":baselineprofile")

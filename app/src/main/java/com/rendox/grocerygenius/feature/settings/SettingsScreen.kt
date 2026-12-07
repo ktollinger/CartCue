@@ -1,7 +1,5 @@
 package com.rendox.grocerygenius.feature.settings
 
-import android.content.Intent
-import android.net.Uri
 import android.view.ViewGroup
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -293,13 +291,13 @@ private fun SettingsScreen(
                         GitHubLink()
                     }
                     item {
-                        EmailLink()
-                    }
-                    item {
                         SettingsTitle(
                             modifier = Modifier.padding(start = 16.dp, top = 16.dp),
                             title = stringResource(R.string.settings_credits)
                         )
+                    }
+                    item {
+                        OriginalProjectAttribution()
                     }
                     item {
                         FreepikAttribution()
@@ -646,7 +644,7 @@ private fun GitHubLink(modifier: Modifier = Modifier) {
     CustomIconSetting(
         modifier = modifier
             .padding(top = 16.dp)
-            .clickable { uriHandler.openUri("https://github.com/DanielRendox/GroceryGenius") },
+            .clickable { uriHandler.openUri("https://github.com/ktollinger/CartCue") },
         title = stringResource(R.string.github_link_title),
         description = stringResource(R.string.github_link_description),
         icon = {
@@ -659,25 +657,17 @@ private fun GitHubLink(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun EmailLink(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val title = stringResource(R.string.email_link_title)
-    val developerEmail = "daniel.rendox@gmail.com"
+private fun OriginalProjectAttribution(modifier: Modifier = Modifier) {
+    val uriHandler = LocalUriHandler.current
     CustomIconSetting(
         modifier = modifier
             .padding(top = 16.dp)
-            .clickable {
-                val intent = Intent(
-                    Intent.ACTION_SENDTO,
-                    Uri.parse("mailto:" + Uri.encode(developerEmail))
-                )
-                context.startActivity(Intent.createChooser(intent, title))
-            },
-        title = title,
-        description = stringResource(R.string.email_link_description),
+            .clickable { uriHandler.openUri("https://github.com/DanielRendox/GroceryGenius") },
+        title = stringResource(R.string.settings_original_project_title),
+        description = stringResource(R.string.settings_original_project_description),
         icon = {
             Icon(
-                painterResource(R.drawable.mail),
+                painter = painterResource(R.drawable.github_mark),
                 contentDescription = null
             )
         }
