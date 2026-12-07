@@ -43,12 +43,16 @@ class LocalCatalogSeeder @Inject constructor(
                 versions.productVersion < CATALOG_VERSION
             if (!needsSeed) return@withLock
 
-            seedIcons()
+            val iconFileNames = seedIcons()
             val lang = if (Locale.getDefault().language == "cs") "cs" else "en"
             val categoryIds = seedCategories(lang)
             seedProducts(lang)
             if (categoryIds.isNotEmpty()) {
                 categoryDao.deleteUnusedCategoriesNotIn(categoryIds)
+            }
+            if (iconFileNames.isNotEmpty()) {
+                iconDao.deleteUnusedIconsNotIn(iconFileNames)
+                cleanupStaleIconFiles(iconFileNames.toSet())
             }
 
             changeListVersionsDataSource.updateChangeListVersion {
@@ -61,7 +65,7 @@ class LocalCatalogSeeder @Inject constructor(
         }
     }
 
-    private suspend fun seedIcons() {
+    private suspend fun seedIcons(): List<String> {
         val iconFiles = appContext.assets.list(ICONS_ASSET_DIR).orEmpty()
         val entities = iconFiles.mapNotNull { fileName ->
             val savedFile = assetToFileSaver.copyAssetToInternalStorage(
@@ -78,6 +82,16 @@ class LocalCatalogSeeder @Inject constructor(
         }
         if (entities.isNotEmpty()) {
             iconDao.upsertGroceryIcons(entities)
+        }
+        return entities.map { it.uniqueFileName }
+    }
+
+    private fun cleanupStaleIconFiles(keepFileNames: Set<String>) {
+        val iconsDir = java.io.File(appContext.filesDir, ICONS_ASSET_DIR)
+        iconsDir.listFiles()?.forEach { file ->
+            if (file.name !in keepFileNames) {
+                file.delete()
+            }
         }
     }
 
@@ -106,7 +120,7 @@ class LocalCatalogSeeder @Inject constructor(
     }
 
     companion object {
-        const val CATALOG_VERSION = 2
+        const val CATALOG_VERSION = 3
         private const val ICONS_ASSET_DIR = "icons"
     }
 }

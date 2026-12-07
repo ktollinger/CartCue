@@ -1,88 +1,555 @@
 [
-  { "id": "default-product-apple", "name": "Jablka", "iconId": "apple.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-bananas", "name": "Banány", "iconId": "bananas.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-orange", "name": "Pomeranče", "iconId": "orange.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-lemon", "name": "Citrony", "iconId": "lemon.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-strawberry", "name": "Jahody", "iconId": "strawberry.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-grapes", "name": "Hrozny", "iconId": "grapes.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-tomatoes", "name": "Rajčata", "iconId": "tomatoes.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-cucumber", "name": "Salátová okurka", "iconId": "cucumber.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-bell-pepper", "name": "Paprika", "iconId": "pepper.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-carrots", "name": "Mrkev", "iconId": "carrots.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-onions", "name": "Cibule", "iconId": "onion.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-garlic", "name": "Česnek", "iconId": "garlic.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-potatoes", "name": "Brambory", "iconId": "potatoes.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-iceberg-lettuce", "name": "Ledový salát", "iconId": "cabbage.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-cabbage", "name": "Zelí", "iconId": "cabbage.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-broccoli", "name": "Brokolice", "iconId": "broccoli.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-champignons", "name": "Žampiony", "iconId": "mushroom.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-avocado", "name": "Avokádo", "iconId": "avocado.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-
-  { "id": "default-product-milk", "name": "Mléko", "iconId": "milk.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-butter", "name": "Máslo", "iconId": "butter.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-cheese", "name": "Sýr", "iconId": "cheese.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-cottage-cheese", "name": "Tvaroh", "iconId": "cottage_cheese.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-yogurt", "name": "Jogurt", "iconId": "cottage_cheese.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-sour-cream", "name": "Smetana", "iconId": "milk.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-eggs", "name": "Vejce", "iconId": "eggs.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-
-  { "id": "default-product-bread", "name": "Chléb", "iconId": "bread.png", "categoryId": "default-category-bakery", "isDefault": true },
-  { "id": "default-product-buns", "name": "Rohlíky", "iconId": "buns.png", "categoryId": "default-category-bakery", "isDefault": true },
-  { "id": "default-product-baguette", "name": "Bageta", "iconId": "baguette.png", "categoryId": "default-category-bakery", "isDefault": true },
-  { "id": "default-product-toast", "name": "Toustový chléb", "iconId": "toast.png", "categoryId": "default-category-bakery", "isDefault": true },
-
-  { "id": "default-product-chicken", "name": "Kuřecí maso", "iconId": "chicken.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-pork", "name": "Vepřové maso", "iconId": "pork.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-beef", "name": "Hovězí maso", "iconId": "cow.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-minced-meat", "name": "Mleté maso", "iconId": "minced_meat.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-ham", "name": "Šunka", "iconId": "ham.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-salami", "name": "Salám", "iconId": "salami.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-bacon", "name": "Slanina", "iconId": "bacon.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-sausages", "name": "Párky", "iconId": "sausages.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-fish", "name": "Ryba", "iconId": "fish.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-
-  { "id": "default-product-pasta", "name": "Těstoviny", "iconId": "pasta.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-rice", "name": "Rýže", "iconId": "rice.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-flour", "name": "Mouka", "iconId": "flour.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-sugar", "name": "Cukr", "iconId": "sugar_cubes.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-salt", "name": "Sůl", "iconId": "salt.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-spices", "name": "Koření", "iconId": "spices.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-oil", "name": "Olej", "iconId": "bottle_narrow.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-ketchup", "name": "Kečup", "iconId": "ketchup.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-mustard", "name": "Hořčice", "iconId": "sauce.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-mayonnaise", "name": "Majonéza", "iconId": "sauce.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-honey", "name": "Med", "iconId": "honey.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-jam", "name": "Džem", "iconId": "jam.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-oats", "name": "Ovesné vločky", "iconId": "oats.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-
-  { "id": "default-product-chocolate", "name": "Čokoláda", "iconId": "chocolate.png", "categoryId": "default-category-snacks-and-sweets", "isDefault": true },
-  { "id": "default-product-cookies", "name": "Sušenky", "iconId": "cookies.png", "categoryId": "default-category-snacks-and-sweets", "isDefault": true },
-  { "id": "default-product-chips", "name": "Chipsy", "iconId": "chips.png", "categoryId": "default-category-snacks-and-sweets", "isDefault": true },
-  { "id": "default-product-nuts", "name": "Ořechy", "iconId": "nuts.png", "categoryId": "default-category-snacks-and-sweets", "isDefault": true },
-  { "id": "default-product-ice-cream", "name": "Zmrzlina", "iconId": "ice_cream.png", "categoryId": "default-category-snacks-and-sweets", "isDefault": true },
-
-  { "id": "default-product-water", "name": "Voda", "iconId": "bottle_plastic.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-pepsi", "name": "Pepsi", "iconId": "can.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-juice", "name": "Džus", "iconId": "juice.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-coffee", "name": "Káva", "iconId": "tea.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-chicory-coffee", "name": "Čekanka (káva)", "iconId": "tea.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-black-tea", "name": "Černý čaj", "iconId": "tea.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-mint-tea", "name": "Máta (čaj)", "iconId": "tea.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-lemon-balm-tea", "name": "Meduňka (čaj)", "iconId": "tea.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-beer", "name": "Pivo", "iconId": "beer.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-wine", "name": "Víno", "iconId": "wine.png", "categoryId": "default-category-drinks", "isDefault": true },
-
-  { "id": "default-product-toilet-paper", "name": "Toaletní papír", "iconId": "toilet_paper.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-paper-towels", "name": "Papírové utěrky", "iconId": "napkins.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-rubbish-sacks", "name": "Pytle na odpadky", "iconId": "rubbish_sacks.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-trash-bags", "name": "Sáčky do odpadu", "iconId": "rubbish_sacks.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-dishwashing-liquid", "name": "Prostředek na nádobí", "iconId": "washing_liquid.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-dishwasher-salt", "name": "Sůl do myčky", "iconId": "salt.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-laundry-detergent", "name": "Prací prostředek", "iconId": "washing_liquid.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-soap", "name": "Mýdlo", "iconId": "soap_bar.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-shampoo", "name": "Šampon", "iconId": "bottle_small.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-shower-gel", "name": "Sprchový gel", "iconId": "bottle_small.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-toothpaste", "name": "Zubní pasta", "iconId": "tube.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-toothbrush", "name": "Kartáček na zuby", "iconId": "toothbrush.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-sponge", "name": "Houbička", "iconId": "sponge.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true }
+  {
+    "id": "default-product-apple",
+    "name": "Jablka",
+    "iconId": "apple.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-bananas",
+    "name": "Banány",
+    "iconId": "bananas.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-orange",
+    "name": "Pomeranče",
+    "iconId": "orange.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-lemon",
+    "name": "Citrony",
+    "iconId": "lemon.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-strawberry",
+    "name": "Jahody",
+    "iconId": "strawberry.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-grapes",
+    "name": "Hrozny",
+    "iconId": "grapes.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-tomatoes",
+    "name": "Rajčata",
+    "iconId": "tomatoes.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cucumber",
+    "name": "Salátová okurka",
+    "iconId": "cucumber.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-bell-pepper",
+    "name": "Paprika",
+    "iconId": "pepper.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-carrots",
+    "name": "Mrkev",
+    "iconId": "carrots.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-onions",
+    "name": "Cibule",
+    "iconId": "onion.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-garlic",
+    "name": "Česnek",
+    "iconId": "garlic.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-potatoes",
+    "name": "Brambory",
+    "iconId": "potatoes.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-iceberg-lettuce",
+    "name": "Ledový salát",
+    "iconId": "lettuce.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cabbage",
+    "name": "Zelí",
+    "iconId": "cabbage.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-broccoli",
+    "name": "Brokolice",
+    "iconId": "broccoli.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-champignons",
+    "name": "Žampiony",
+    "iconId": "mushroom.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-avocado",
+    "name": "Avokádo",
+    "iconId": "avocado.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-milk",
+    "name": "Mléko",
+    "iconId": "milk.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-butter",
+    "name": "Máslo",
+    "iconId": "butter.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cheese",
+    "name": "Sýr",
+    "iconId": "cheese.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cottage-cheese",
+    "name": "Tvaroh",
+    "iconId": "cottage_cheese.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-yogurt",
+    "name": "Jogurt",
+    "iconId": "yogurt.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-sour-cream",
+    "name": "Smetana",
+    "iconId": "cream.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-eggs",
+    "name": "Vejce",
+    "iconId": "eggs.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-bread",
+    "name": "Chléb",
+    "iconId": "bread.png",
+    "categoryId": "default-category-bakery",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-buns",
+    "name": "Rohlíky",
+    "iconId": "buns.png",
+    "categoryId": "default-category-bakery",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-baguette",
+    "name": "Bageta",
+    "iconId": "baguette.png",
+    "categoryId": "default-category-bakery",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-toast",
+    "name": "Toustový chléb",
+    "iconId": "toast.png",
+    "categoryId": "default-category-bakery",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-chicken",
+    "name": "Kuřecí maso",
+    "iconId": "chicken.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-pork",
+    "name": "Vepřové maso",
+    "iconId": "pork.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-beef",
+    "name": "Hovězí maso",
+    "iconId": "beef.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-minced-meat",
+    "name": "Mleté maso",
+    "iconId": "minced_meat.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-ham",
+    "name": "Šunka",
+    "iconId": "ham.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-salami",
+    "name": "Salám",
+    "iconId": "salami.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-bacon",
+    "name": "Slanina",
+    "iconId": "bacon.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-sausages",
+    "name": "Párky",
+    "iconId": "sausages.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-fish",
+    "name": "Ryba",
+    "iconId": "fish.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-pasta",
+    "name": "Těstoviny",
+    "iconId": "pasta.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-rice",
+    "name": "Rýže",
+    "iconId": "rice.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-flour",
+    "name": "Mouka",
+    "iconId": "flour.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-sugar",
+    "name": "Cukr",
+    "iconId": "sugar_cubes.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-salt",
+    "name": "Sůl",
+    "iconId": "salt.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-spices",
+    "name": "Koření",
+    "iconId": "spices.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-oil",
+    "name": "Olej",
+    "iconId": "oil.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-ketchup",
+    "name": "Kečup",
+    "iconId": "ketchup.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-mustard",
+    "name": "Hořčice",
+    "iconId": "mustard.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-mayonnaise",
+    "name": "Majonéza",
+    "iconId": "mayonnaise.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-honey",
+    "name": "Med",
+    "iconId": "honey.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-jam",
+    "name": "Džem",
+    "iconId": "jam.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-oats",
+    "name": "Ovesné vločky",
+    "iconId": "oats.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-chocolate",
+    "name": "Čokoláda",
+    "iconId": "chocolate.png",
+    "categoryId": "default-category-snacks-and-sweets",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cookies",
+    "name": "Sušenky",
+    "iconId": "cookies.png",
+    "categoryId": "default-category-snacks-and-sweets",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-chips",
+    "name": "Chipsy",
+    "iconId": "chips.png",
+    "categoryId": "default-category-snacks-and-sweets",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-nuts",
+    "name": "Ořechy",
+    "iconId": "nuts.png",
+    "categoryId": "default-category-snacks-and-sweets",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-ice-cream",
+    "name": "Zmrzlina",
+    "iconId": "ice_cream.png",
+    "categoryId": "default-category-snacks-and-sweets",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-water",
+    "name": "Voda",
+    "iconId": "water.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-pepsi",
+    "name": "Pepsi",
+    "iconId": "soda_can.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-juice",
+    "name": "Džus",
+    "iconId": "juice.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-coffee",
+    "name": "Káva",
+    "iconId": "coffee.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-chicory-coffee",
+    "name": "Čekanka (káva)",
+    "iconId": "coffee.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-black-tea",
+    "name": "Černý čaj",
+    "iconId": "tea.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-mint-tea",
+    "name": "Máta (čaj)",
+    "iconId": "herb_tea.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-lemon-balm-tea",
+    "name": "Meduňka (čaj)",
+    "iconId": "herb_tea.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-beer",
+    "name": "Pivo",
+    "iconId": "beer.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-wine",
+    "name": "Víno",
+    "iconId": "wine.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-toilet-paper",
+    "name": "Toaletní papír",
+    "iconId": "toilet_paper.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-paper-towels",
+    "name": "Papírové utěrky",
+    "iconId": "paper_towels.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-rubbish-sacks",
+    "name": "Pytle na odpadky",
+    "iconId": "rubbish_sacks.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-trash-bags",
+    "name": "Sáčky do odpadu",
+    "iconId": "rubbish_sacks.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-dishwashing-liquid",
+    "name": "Prostředek na nádobí",
+    "iconId": "dishwashing_liquid.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-dishwasher-salt",
+    "name": "Sůl do myčky",
+    "iconId": "dishwasher_salt.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-laundry-detergent",
+    "name": "Prací prostředek",
+    "iconId": "laundry_detergent.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-soap",
+    "name": "Mýdlo",
+    "iconId": "soap_bar.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-shampoo",
+    "name": "Šampon",
+    "iconId": "shampoo.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-shower-gel",
+    "name": "Sprchový gel",
+    "iconId": "shower_gel.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-toothpaste",
+    "name": "Zubní pasta",
+    "iconId": "toothpaste.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-toothbrush",
+    "name": "Kartáček na zuby",
+    "iconId": "toothbrush.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-sponge",
+    "name": "Houbička",
+    "iconId": "sponge.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  }
 ]

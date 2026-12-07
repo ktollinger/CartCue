@@ -56,4 +56,13 @@ abstract class IconDao {
         """
     )
     abstract suspend fun deleteIcons(ids: List<String>)
+
+    @Query(
+        """
+            DELETE FROM IconEntity
+            WHERE uniqueFileName NOT IN (:keepIds)
+            AND uniqueFileName NOT IN (SELECT iconFileName FROM ProductEntity WHERE iconFileName IS NOT NULL)
+        """
+    )
+    abstract suspend fun deleteUnusedIconsNotIn(keepIds: List<String>)
 }

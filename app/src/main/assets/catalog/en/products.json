@@ -1,88 +1,555 @@
 [
-  { "id": "default-product-apple", "name": "Apples", "iconId": "apple.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-bananas", "name": "Bananas", "iconId": "bananas.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-orange", "name": "Oranges", "iconId": "orange.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-lemon", "name": "Lemons", "iconId": "lemon.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-strawberry", "name": "Strawberries", "iconId": "strawberry.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-grapes", "name": "Grapes", "iconId": "grapes.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-tomatoes", "name": "Tomatoes", "iconId": "tomatoes.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-cucumber", "name": "Salad cucumber", "iconId": "cucumber.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-bell-pepper", "name": "Bell pepper", "iconId": "pepper.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-carrots", "name": "Carrots", "iconId": "carrots.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-onions", "name": "Onions", "iconId": "onion.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-garlic", "name": "Garlic", "iconId": "garlic.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-potatoes", "name": "Potatoes", "iconId": "potatoes.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-iceberg-lettuce", "name": "Iceberg lettuce", "iconId": "cabbage.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-cabbage", "name": "Cabbage", "iconId": "cabbage.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-broccoli", "name": "Broccoli", "iconId": "broccoli.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-champignons", "name": "Button mushrooms", "iconId": "mushroom.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-  { "id": "default-product-avocado", "name": "Avocado", "iconId": "avocado.png", "categoryId": "default-category-fruits-and-vegetables", "isDefault": true },
-
-  { "id": "default-product-milk", "name": "Milk", "iconId": "milk.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-butter", "name": "Butter", "iconId": "butter.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-cheese", "name": "Cheese", "iconId": "cheese.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-cottage-cheese", "name": "Cottage cheese", "iconId": "cottage_cheese.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-yogurt", "name": "Yogurt", "iconId": "cottage_cheese.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-sour-cream", "name": "Sour cream", "iconId": "milk.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-  { "id": "default-product-eggs", "name": "Eggs", "iconId": "eggs.png", "categoryId": "default-category-dairy-and-eggs", "isDefault": true },
-
-  { "id": "default-product-bread", "name": "Bread", "iconId": "bread.png", "categoryId": "default-category-bakery", "isDefault": true },
-  { "id": "default-product-buns", "name": "Buns", "iconId": "buns.png", "categoryId": "default-category-bakery", "isDefault": true },
-  { "id": "default-product-baguette", "name": "Baguette", "iconId": "baguette.png", "categoryId": "default-category-bakery", "isDefault": true },
-  { "id": "default-product-toast", "name": "Toast bread", "iconId": "toast.png", "categoryId": "default-category-bakery", "isDefault": true },
-
-  { "id": "default-product-chicken", "name": "Chicken", "iconId": "chicken.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-pork", "name": "Pork", "iconId": "pork.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-beef", "name": "Beef", "iconId": "cow.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-minced-meat", "name": "Minced meat", "iconId": "minced_meat.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-ham", "name": "Ham", "iconId": "ham.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-salami", "name": "Salami", "iconId": "salami.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-bacon", "name": "Bacon", "iconId": "bacon.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-sausages", "name": "Sausages", "iconId": "sausages.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-  { "id": "default-product-fish", "name": "Fish", "iconId": "fish.png", "categoryId": "default-category-meat-and-fish", "isDefault": true },
-
-  { "id": "default-product-pasta", "name": "Pasta", "iconId": "pasta.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-rice", "name": "Rice", "iconId": "rice.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-flour", "name": "Flour", "iconId": "flour.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-sugar", "name": "Sugar", "iconId": "sugar_cubes.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-salt", "name": "Salt", "iconId": "salt.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-spices", "name": "Spices", "iconId": "spices.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-oil", "name": "Cooking oil", "iconId": "bottle_narrow.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-ketchup", "name": "Ketchup", "iconId": "ketchup.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-mustard", "name": "Mustard", "iconId": "sauce.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-mayonnaise", "name": "Mayonnaise", "iconId": "sauce.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-honey", "name": "Honey", "iconId": "honey.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-jam", "name": "Jam", "iconId": "jam.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-  { "id": "default-product-oats", "name": "Oats", "iconId": "oats.png", "categoryId": "default-category-pantry-and-spices", "isDefault": true },
-
-  { "id": "default-product-chocolate", "name": "Chocolate", "iconId": "chocolate.png", "categoryId": "default-category-snacks-and-sweets", "isDefault": true },
-  { "id": "default-product-cookies", "name": "Cookies", "iconId": "cookies.png", "categoryId": "default-category-snacks-and-sweets", "isDefault": true },
-  { "id": "default-product-chips", "name": "Chips", "iconId": "chips.png", "categoryId": "default-category-snacks-and-sweets", "isDefault": true },
-  { "id": "default-product-nuts", "name": "Nuts", "iconId": "nuts.png", "categoryId": "default-category-snacks-and-sweets", "isDefault": true },
-  { "id": "default-product-ice-cream", "name": "Ice cream", "iconId": "ice_cream.png", "categoryId": "default-category-snacks-and-sweets", "isDefault": true },
-
-  { "id": "default-product-water", "name": "Water", "iconId": "bottle_plastic.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-pepsi", "name": "Pepsi", "iconId": "can.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-juice", "name": "Juice", "iconId": "juice.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-coffee", "name": "Coffee", "iconId": "tea.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-chicory-coffee", "name": "Chicory coffee", "iconId": "tea.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-black-tea", "name": "Black tea", "iconId": "tea.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-mint-tea", "name": "Mint tea", "iconId": "tea.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-lemon-balm-tea", "name": "Lemon balm tea", "iconId": "tea.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-beer", "name": "Beer", "iconId": "beer.png", "categoryId": "default-category-drinks", "isDefault": true },
-  { "id": "default-product-wine", "name": "Wine", "iconId": "wine.png", "categoryId": "default-category-drinks", "isDefault": true },
-
-  { "id": "default-product-toilet-paper", "name": "Toilet paper", "iconId": "toilet_paper.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-paper-towels", "name": "Paper towels", "iconId": "napkins.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-rubbish-sacks", "name": "Rubbish sacks", "iconId": "rubbish_sacks.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-trash-bags", "name": "Trash bags", "iconId": "rubbish_sacks.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-dishwashing-liquid", "name": "Dishwashing liquid", "iconId": "washing_liquid.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-dishwasher-salt", "name": "Dishwasher salt", "iconId": "salt.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-laundry-detergent", "name": "Laundry detergent", "iconId": "washing_liquid.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-soap", "name": "Soap", "iconId": "soap_bar.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-shampoo", "name": "Shampoo", "iconId": "bottle_small.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-shower-gel", "name": "Shower gel", "iconId": "bottle_small.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-toothpaste", "name": "Toothpaste", "iconId": "tube.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-toothbrush", "name": "Toothbrush", "iconId": "toothbrush.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true },
-  { "id": "default-product-sponge", "name": "Sponge", "iconId": "sponge.png", "categoryId": "default-category-household-and-hygiene", "isDefault": true }
+  {
+    "id": "default-product-apple",
+    "name": "Apples",
+    "iconId": "apple.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-bananas",
+    "name": "Bananas",
+    "iconId": "bananas.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-orange",
+    "name": "Oranges",
+    "iconId": "orange.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-lemon",
+    "name": "Lemons",
+    "iconId": "lemon.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-strawberry",
+    "name": "Strawberries",
+    "iconId": "strawberry.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-grapes",
+    "name": "Grapes",
+    "iconId": "grapes.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-tomatoes",
+    "name": "Tomatoes",
+    "iconId": "tomatoes.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cucumber",
+    "name": "Salad cucumber",
+    "iconId": "cucumber.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-bell-pepper",
+    "name": "Bell pepper",
+    "iconId": "pepper.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-carrots",
+    "name": "Carrots",
+    "iconId": "carrots.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-onions",
+    "name": "Onions",
+    "iconId": "onion.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-garlic",
+    "name": "Garlic",
+    "iconId": "garlic.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-potatoes",
+    "name": "Potatoes",
+    "iconId": "potatoes.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-iceberg-lettuce",
+    "name": "Iceberg lettuce",
+    "iconId": "lettuce.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cabbage",
+    "name": "Cabbage",
+    "iconId": "cabbage.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-broccoli",
+    "name": "Broccoli",
+    "iconId": "broccoli.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-champignons",
+    "name": "Button mushrooms",
+    "iconId": "mushroom.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-avocado",
+    "name": "Avocado",
+    "iconId": "avocado.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-milk",
+    "name": "Milk",
+    "iconId": "milk.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-butter",
+    "name": "Butter",
+    "iconId": "butter.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cheese",
+    "name": "Cheese",
+    "iconId": "cheese.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cottage-cheese",
+    "name": "Cottage cheese",
+    "iconId": "cottage_cheese.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-yogurt",
+    "name": "Yogurt",
+    "iconId": "yogurt.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-sour-cream",
+    "name": "Sour cream",
+    "iconId": "cream.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-eggs",
+    "name": "Eggs",
+    "iconId": "eggs.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-bread",
+    "name": "Bread",
+    "iconId": "bread.png",
+    "categoryId": "default-category-bakery",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-buns",
+    "name": "Buns",
+    "iconId": "buns.png",
+    "categoryId": "default-category-bakery",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-baguette",
+    "name": "Baguette",
+    "iconId": "baguette.png",
+    "categoryId": "default-category-bakery",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-toast",
+    "name": "Toast bread",
+    "iconId": "toast.png",
+    "categoryId": "default-category-bakery",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-chicken",
+    "name": "Chicken",
+    "iconId": "chicken.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-pork",
+    "name": "Pork",
+    "iconId": "pork.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-beef",
+    "name": "Beef",
+    "iconId": "beef.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-minced-meat",
+    "name": "Minced meat",
+    "iconId": "minced_meat.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-ham",
+    "name": "Ham",
+    "iconId": "ham.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-salami",
+    "name": "Salami",
+    "iconId": "salami.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-bacon",
+    "name": "Bacon",
+    "iconId": "bacon.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-sausages",
+    "name": "Sausages",
+    "iconId": "sausages.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-fish",
+    "name": "Fish",
+    "iconId": "fish.png",
+    "categoryId": "default-category-meat-and-fish",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-pasta",
+    "name": "Pasta",
+    "iconId": "pasta.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-rice",
+    "name": "Rice",
+    "iconId": "rice.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-flour",
+    "name": "Flour",
+    "iconId": "flour.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-sugar",
+    "name": "Sugar",
+    "iconId": "sugar_cubes.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-salt",
+    "name": "Salt",
+    "iconId": "salt.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-spices",
+    "name": "Spices",
+    "iconId": "spices.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-oil",
+    "name": "Cooking oil",
+    "iconId": "oil.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-ketchup",
+    "name": "Ketchup",
+    "iconId": "ketchup.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-mustard",
+    "name": "Mustard",
+    "iconId": "mustard.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-mayonnaise",
+    "name": "Mayonnaise",
+    "iconId": "mayonnaise.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-honey",
+    "name": "Honey",
+    "iconId": "honey.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-jam",
+    "name": "Jam",
+    "iconId": "jam.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-oats",
+    "name": "Oats",
+    "iconId": "oats.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-chocolate",
+    "name": "Chocolate",
+    "iconId": "chocolate.png",
+    "categoryId": "default-category-snacks-and-sweets",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cookies",
+    "name": "Cookies",
+    "iconId": "cookies.png",
+    "categoryId": "default-category-snacks-and-sweets",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-chips",
+    "name": "Chips",
+    "iconId": "chips.png",
+    "categoryId": "default-category-snacks-and-sweets",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-nuts",
+    "name": "Nuts",
+    "iconId": "nuts.png",
+    "categoryId": "default-category-snacks-and-sweets",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-ice-cream",
+    "name": "Ice cream",
+    "iconId": "ice_cream.png",
+    "categoryId": "default-category-snacks-and-sweets",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-water",
+    "name": "Water",
+    "iconId": "water.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-pepsi",
+    "name": "Pepsi",
+    "iconId": "soda_can.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-juice",
+    "name": "Juice",
+    "iconId": "juice.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-coffee",
+    "name": "Coffee",
+    "iconId": "coffee.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-chicory-coffee",
+    "name": "Chicory coffee",
+    "iconId": "coffee.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-black-tea",
+    "name": "Black tea",
+    "iconId": "tea.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-mint-tea",
+    "name": "Mint tea",
+    "iconId": "herb_tea.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-lemon-balm-tea",
+    "name": "Lemon balm tea",
+    "iconId": "herb_tea.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-beer",
+    "name": "Beer",
+    "iconId": "beer.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-wine",
+    "name": "Wine",
+    "iconId": "wine.png",
+    "categoryId": "default-category-drinks",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-toilet-paper",
+    "name": "Toilet paper",
+    "iconId": "toilet_paper.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-paper-towels",
+    "name": "Paper towels",
+    "iconId": "paper_towels.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-rubbish-sacks",
+    "name": "Rubbish sacks",
+    "iconId": "rubbish_sacks.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-trash-bags",
+    "name": "Trash bags",
+    "iconId": "rubbish_sacks.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-dishwashing-liquid",
+    "name": "Dishwashing liquid",
+    "iconId": "dishwashing_liquid.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-dishwasher-salt",
+    "name": "Dishwasher salt",
+    "iconId": "dishwasher_salt.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-laundry-detergent",
+    "name": "Laundry detergent",
+    "iconId": "laundry_detergent.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-soap",
+    "name": "Soap",
+    "iconId": "soap_bar.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-shampoo",
+    "name": "Shampoo",
+    "iconId": "shampoo.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-shower-gel",
+    "name": "Shower gel",
+    "iconId": "shower_gel.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-toothpaste",
+    "name": "Toothpaste",
+    "iconId": "toothpaste.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-toothbrush",
+    "name": "Toothbrush",
+    "iconId": "toothbrush.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-sponge",
+    "name": "Sponge",
+    "iconId": "sponge.png",
+    "categoryId": "default-category-household-and-hygiene",
+    "isDefault": true
+  }
 ]
