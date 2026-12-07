@@ -15,4 +15,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "CartCue"
 include(":app")
-include(":baselineprofile")

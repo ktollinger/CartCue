@@ -3,12 +3,11 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.androidApplication)
-    alias(libs.plugins.jetbrainsKotlin)
     alias(libs.plugins.kotlinCompose)
+    alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hiltPlugin)
     alias(libs.plugins.roomPlugin)
-    alias(libs.plugins.baselineprofile)
     alias(libs.plugins.ktlint)
 }
 
@@ -21,12 +20,12 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "com.rendox.grocerygenius"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "io.github.ktollinger.cartcue"
-        minSdk = 21
-        targetSdk = 35
+        minSdk = 31
+        targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
 
@@ -57,11 +56,6 @@ android {
             )
             signingConfig = signingConfigs.findByName("release")
                 ?: signingConfigs.getByName("debug")
-        }
-        create("benchmark") {
-            initWith(buildTypes.getByName("release"))
-            matchingFallbacks += listOf("release")
-            isDebuggable = false
         }
     }
     compileOptions {
@@ -110,8 +104,6 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
 
     implementation(libs.com.google.dagger.hilt.android)
-    implementation(libs.androidx.profileinstaller)
-    "baselineProfile"(project(":baselineprofile"))
     ksp(libs.com.google.dagger.hilt.android.compiler)
     ksp(libs.androidx.hilt.compiler)
     implementation(libs.com.google.dagger.hilt.android.testing)
@@ -122,9 +114,7 @@ dependencies {
 
     implementation(libs.androidx.test.runner)
 
-    implementation(libs.com.squareup.moshi)
-    implementation(libs.com.squareup.moshi.kotlin)
-    ksp(libs.com.squareup.moshi.kotlin.codegen)
+    implementation(libs.kotlinx.serialization.json)
 
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.io.coil.compose)

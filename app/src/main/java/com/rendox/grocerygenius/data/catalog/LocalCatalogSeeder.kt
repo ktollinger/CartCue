@@ -10,8 +10,6 @@ import com.rendox.grocerygenius.di.Dispatcher
 import com.rendox.grocerygenius.di.GroceryGeniusDispatchers
 import com.rendox.grocerygenius.filestorage.AssetToFileSaver
 import com.rendox.grocerygenius.filestorage.JsonAssetDecoder
-import com.squareup.moshi.Moshi
-import com.squareup.moshi.Types
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
 import javax.inject.Inject
@@ -20,6 +18,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.builtins.ListSerializer
 
 @Singleton
 class LocalCatalogSeeder @Inject constructor(
@@ -27,7 +26,6 @@ class LocalCatalogSeeder @Inject constructor(
     @Dispatcher(GroceryGeniusDispatchers.IO) private val ioDispatcher: CoroutineDispatcher,
     private val assetToFileSaver: AssetToFileSaver,
     private val jsonAssetDecoder: JsonAssetDecoder,
-    private val moshi: Moshi,
     private val iconDao: IconDao,
     private val categoryDao: CategoryDao,
     private val productDao: ProductDao,
@@ -96,10 +94,9 @@ class LocalCatalogSeeder @Inject constructor(
     }
 
     private suspend fun seedCategories(lang: String): List<String> {
-        val listType = Types.newParameterizedType(List::class.java, CategoryAsset::class.java)
-        val adapter = moshi.adapter<List<CategoryAsset>>(listType)
-        val categories = jsonAssetDecoder.decodeFromFile(adapter, "catalog/$lang/categories.json")
-            ?: jsonAssetDecoder.decodeFromFile(adapter, "catalog/en/categories.json")
+        val serializer = ListSerializer(CategoryAsset.serializer())
+        val categories = jsonAssetDecoder.decodeFromFile(serializer, "catalog/$lang/categories.json")
+            ?: jsonAssetDecoder.decodeFromFile(serializer, "catalog/en/categories.json")
             ?: emptyList()
         if (categories.isNotEmpty()) {
             categoryDao.upsertCategories(categories.map { it.asEntity() })
@@ -108,10 +105,9 @@ class LocalCatalogSeeder @Inject constructor(
     }
 
     private suspend fun seedProducts(lang: String) {
-        val listType = Types.newParameterizedType(List::class.java, ProductAsset::class.java)
-        val adapter = moshi.adapter<List<ProductAsset>>(listType)
-        val products = jsonAssetDecoder.decodeFromFile(adapter, "catalog/$lang/products.json")
-            ?: jsonAssetDecoder.decodeFromFile(adapter, "catalog/en/products.json")
+        val serializer = ListSerializer(ProductAsset.serializer())
+        val products = jsonAssetDecoder.decodeFromFile(serializer, "catalog/$lang/products.json")
+            ?: jsonAssetDecoder.decodeFromFile(serializer, "catalog/en/products.json")
             ?: emptyList()
         if (products.isNotEmpty()) {
             productDao.upsertProducts(products.map { it.asEntity() })
