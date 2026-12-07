@@ -1,10 +1,9 @@
 package com.rendox.grocerygenius.data.product
 
-import com.rendox.grocerygenius.data.Syncable
 import com.rendox.grocerygenius.model.Product
 import kotlinx.coroutines.flow.Flow
 
-interface ProductRepository : Syncable {
+interface ProductRepository {
     suspend fun insertProduct(product: Product)
     fun getProductById(productId: String): Flow<Product?>
     fun getProductsByCategory(categoryId: String?): Flow<List<Product>>

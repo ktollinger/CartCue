@@ -8,8 +8,8 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStoreFile
-import com.rendox.grocerygenius.network.di.Dispatcher
-import com.rendox.grocerygenius.network.di.GroceryGeniusDispatchers
+import com.rendox.grocerygenius.di.Dispatcher
+import com.rendox.grocerygenius.di.GroceryGeniusDispatchers
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

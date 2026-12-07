@@ -1,19 +1,15 @@
 package com.rendox.grocerygenius.data.product
 
-import com.rendox.grocerygenius.data.Synchronizer
-import com.rendox.grocerygenius.data.changeListSync
 import com.rendox.grocerygenius.data.model.asEntity
 import com.rendox.grocerygenius.data.model.asExternalModel
 import com.rendox.grocerygenius.database.product.ProductDao
 import com.rendox.grocerygenius.model.Product
-import com.rendox.grocerygenius.network.data.sources.product.ProductNetworkDataSource
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 class ProductRepositoryImpl @Inject constructor(
-    private val productDao: ProductDao,
-    private val productNetworkDataSource: ProductNetworkDataSource
+    private val productDao: ProductDao
 ) : ProductRepository {
     override suspend fun insertProduct(product: Product) {
         productDao.insertProduct(product.asEntity())
@@ -55,25 +51,4 @@ class ProductRepositoryImpl @Inject constructor(
         productDao.getProductsByKeywords(keywords).map {
             it.asExternalModel()
         }
-
-    override suspend fun syncWith(synchronizer: Synchronizer) = synchronizer.changeListSync(
-        prepopulateWithInitialData = {
-            val products = productNetworkDataSource.getAllProducts()
-            productDao.insertProducts(products.map { it.asEntity() })
-        },
-        versionReader = { it.productVersion },
-        changeListFetcher = { currentVersion ->
-            productNetworkDataSource.getProductChangeList(after = currentVersion)
-        },
-        versionUpdater = { latestVersion ->
-            copy(productVersion = latestVersion)
-        },
-        modelDeleter = { productIds ->
-            productDao.deleteProductsByIds(productIds)
-        },
-        modelUpdater = { changedIds ->
-            val networkCategories = productNetworkDataSource.getProductsByIds(ids = changedIds)
-            productDao.upsertProducts(networkCategories.map { it.asEntity() })
-        }
-    )
 }

@@ -3,8 +3,8 @@ package com.rendox.grocerygenius.filestorage
 import android.content.Context
 import android.net.Uri
 import android.util.Log
-import com.rendox.grocerygenius.network.di.Dispatcher
-import com.rendox.grocerygenius.network.di.GroceryGeniusDispatchers
+import com.rendox.grocerygenius.di.Dispatcher
+import com.rendox.grocerygenius.di.GroceryGeniusDispatchers
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.io.File
 import java.io.FileOutputStream

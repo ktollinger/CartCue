@@ -2,8 +2,8 @@ package com.rendox.grocerygenius.filestorage
 
 import android.content.Context
 import android.util.Log
-import com.rendox.grocerygenius.network.di.Dispatcher
-import com.rendox.grocerygenius.network.di.GroceryGeniusDispatchers
+import com.rendox.grocerygenius.di.Dispatcher
+import com.rendox.grocerygenius.di.GroceryGeniusDispatchers
 import com.squareup.moshi.JsonAdapter
 import com.squareup.moshi.JsonDataException
 import dagger.hilt.android.qualifiers.ApplicationContext

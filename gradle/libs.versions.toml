@@ -4,7 +4,6 @@ agp = "8.8.2"
 androidxHilt = "1.2.0"
 androidLifecycle = "2.8.7"
 androidxTestRunner = "1.6.2"
-androidxWork = "2.10.0"
 coilCompose = "2.7.0"
 composeBom = "2025.02.00"
 composeNavigation = "2.8.8"
@@ -20,9 +19,7 @@ ksp = "2.1.10-1.0.31"
 ktlint = "12.2.0"
 material = "1.12.0"
 moshi = "1.15.2"
-okhttp = "4.12.0"
 recyclerview = "1.4.0"
-retrofit = "2.11.0"
 room = "2.7.0"
 truth = "1.4.4"
 uiautomator = "2.3.0"
@@ -47,7 +44,6 @@ androidx-datastore-preferences = { module = "androidx.datastore:datastore-prefer
 androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCore" }
 androidx-hilt-compiler = { module = "androidx.hilt:hilt-compiler", version.ref = "androidxHilt" }
 androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "androidxHilt" }
-androidx-hilt-work = { module = "androidx.hilt:hilt-work", version.ref = "androidxHilt" }
 androidx-junit = { module = "androidx.test.ext:junit", version.ref = "junit" }
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidLifecycle" }
 androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "androidLifecycle" }
@@ -58,8 +54,6 @@ androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref =
 androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
-androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "androidxWork" }
-androidx-work-testing = { module = "androidx.work:work-testing", version.ref = "androidxWork" }
 com-google-android-material = { module = "com.google.android.material:material", version.ref = "material" }
 com-google-dagger-hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 com-google-dagger-hilt-android-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
@@ -67,9 +61,6 @@ com-google-dagger-hilt-android-testing = { module = "com.google.dagger:hilt-andr
 com-squareup-moshi = { module = "com.squareup.moshi:moshi", version.ref = "moshi" }
 com-squareup-moshi-kotlin = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshi" }
 com-squareup-moshi-kotlin-codegen = { module = "com.squareup.moshi:moshi-kotlin-codegen", version.ref = "moshi" }
-com-squareup-okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
-com-squareup-retrofit-core = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
-com-squareup-retrofit-moshi = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "retrofit" }
 com-google-truth = { module = "com.google.truth:truth", version.ref = "truth" }
 io-coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose" }
 org-junit-bom = { module = "org.junit:junit-bom", version.ref = "junitBom" }

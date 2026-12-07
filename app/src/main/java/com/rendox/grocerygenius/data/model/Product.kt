@@ -5,7 +5,6 @@ import com.rendox.grocerygenius.database.product.ProductEntity
 import com.rendox.grocerygenius.model.Category
 import com.rendox.grocerygenius.model.IconReference
 import com.rendox.grocerygenius.model.Product
-import com.rendox.grocerygenius.network.model.ProductNetwork
 
 fun Product.asEntity() = ProductEntity(
     id = id,
@@ -46,11 +45,3 @@ val CombinedProduct.category
 
         else -> null
     }
-
-fun ProductNetwork.asEntity() = ProductEntity(
-    id = id,
-    name = name,
-    categoryId = categoryId,
-    iconFileName = iconId,
-    isDefault = isDefault
-)

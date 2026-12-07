@@ -15,8 +15,8 @@ import com.rendox.grocerygenius.data.grocerylist.GroceryListRepository
 import com.rendox.grocerygenius.data.product.ProductRepository
 import com.rendox.grocerygenius.data.userpreferences.UserPreferencesRepository
 import com.rendox.grocerygenius.model.Grocery
-import com.rendox.grocerygenius.network.di.Dispatcher
-import com.rendox.grocerygenius.network.di.GroceryGeniusDispatchers
+import com.rendox.grocerygenius.di.Dispatcher
+import com.rendox.grocerygenius.di.GroceryGeniusDispatchers
 import com.rendox.grocerygenius.ui.components.grocerylist.GroceryGroup
 import com.rendox.grocerygenius.ui.helpers.UiEvent
 import dagger.assisted.Assisted

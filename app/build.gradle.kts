@@ -100,8 +100,6 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 
-    implementation(libs.androidx.work.runtime.ktx)
-    implementation(libs.androidx.hilt.work)
     implementation(libs.androidx.test.runner)
 
     implementation(libs.com.squareup.moshi)
@@ -116,10 +114,6 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.navigation.compose)
 
-    implementation(libs.com.squareup.retrofit.core)
-    implementation(libs.com.squareup.retrofit.moshi)
-    implementation(libs.com.squareup.okhttp.logging)
-
     testImplementation(platform(libs.org.junit.bom))
     testImplementation(libs.org.junit.jupiter.api)
     testImplementation(libs.org.junit.jupiter.engine)
@@ -131,7 +125,6 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
-    androidTestImplementation(libs.androidx.work.testing)
     androidTestImplementation(libs.com.google.dagger.hilt.android.testing)
     androidTestImplementation(libs.com.google.truth)
 
