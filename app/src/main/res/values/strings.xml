@@ -60,8 +60,6 @@
     <string name="settings_credits">Credits</string>
     <string name="settings_original_project_title">Based on Grocery Genius</string>
     <string name="settings_original_project_description">Forked from Grocery Genius by Daniel Rendox under the GPLv3 license</string>
-    <string name="settings_image_by_freepik_title">Image by pch.vector on Freepik</string>
-    <string name="settings_image_by_freepik_description">The illustration displayed on the shopping list screen was created by pch.vector</string>
     <!-- IconPickerScreen -->
     <string name="icon_picker_screen_title">Choose icon</string>
     <string name="icon_picker_search_field_placeholder">Search an icon</string>

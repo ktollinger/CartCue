@@ -299,9 +299,6 @@ private fun SettingsScreen(
                     item {
                         OriginalProjectAttribution()
                     }
-                    item {
-                        FreepikAttribution()
-                    }
                 }
             }
         }
@@ -668,29 +665,6 @@ private fun OriginalProjectAttribution(modifier: Modifier = Modifier) {
         icon = {
             Icon(
                 painter = painterResource(R.drawable.github_mark),
-                contentDescription = null
-            )
-        }
-    )
-}
-
-private const val FREEPIK_ATTRIBUTION_LINK = "https://www.freepik.com/free-vector/" +
-    "tiny-family-grocery-bag-with-healthy-food-parents-kids-fresh-vegetables-flat-illustration_12291304.htm"
-
-@Composable
-private fun FreepikAttribution(modifier: Modifier = Modifier) {
-    val uriHandler = LocalUriHandler.current
-    CustomIconSetting(
-        modifier = modifier
-            .padding(top = 16.dp)
-            .clickable {
-                uriHandler.openUri(FREEPIK_ATTRIBUTION_LINK)
-            },
-        title = stringResource(R.string.settings_image_by_freepik_title),
-        description = stringResource(R.string.settings_image_by_freepik_description),
-        icon = {
-            Icon(
-                painterResource(R.drawable.image_icon),
                 contentDescription = null
             )
         }

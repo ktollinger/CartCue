@@ -60,8 +60,6 @@
     <string name="settings_credits">Poděkování a licence</string>
     <string name="settings_original_project_title">Založeno na Grocery Genius</string>
     <string name="settings_original_project_description">Fork projektu Grocery Genius od Daniela Rendoxe pod licencí GPLv3</string>
-    <string name="settings_image_by_freepik_title">Ilustrace od pch.vector na Freepiku</string>
-    <string name="settings_image_by_freepik_description">Ilustraci v prázdném nákupním seznamu vytvořil autor pch.vector</string>
     <!-- IconPickerScreen -->
     <string name="icon_picker_screen_title">Vyberte ikonu</string>
     <string name="icon_picker_search_field_placeholder">Hledat ikonu</string>
