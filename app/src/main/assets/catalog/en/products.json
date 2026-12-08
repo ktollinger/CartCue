@@ -119,6 +119,27 @@
     "isDefault": true
   },
   {
+    "id": "default-product-parsley",
+    "name": "Parsley",
+    "iconId": "parsley.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-coriander",
+    "name": "Coriander",
+    "iconId": "coriander.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-celery",
+    "name": "Celery",
+    "iconId": "celery.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
     "id": "default-product-avocado",
     "name": "Avocado",
     "iconId": "avocado.png",
@@ -147,9 +168,30 @@
     "isDefault": true
   },
   {
+    "id": "default-product-parmesan",
+    "name": "Parmesan",
+    "iconId": "parmesan.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-pecorino",
+    "name": "Pecorino",
+    "iconId": "pecorino.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
     "id": "default-product-cottage-cheese",
     "name": "Cottage cheese",
     "iconId": "cottage_cheese.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cream-cheese",
+    "name": "Cream cheese",
+    "iconId": "cream_cheese.png",
     "categoryId": "default-category-dairy-and-eggs",
     "isDefault": true
   },
@@ -357,6 +399,48 @@
     "isDefault": true
   },
   {
+    "id": "default-product-pickles",
+    "name": "Pickles",
+    "iconId": "pickles.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-olives",
+    "name": "Olives",
+    "iconId": "olives.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-olive-oil",
+    "name": "Olive oil",
+    "iconId": "olive_oil.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-whipped-cream",
+    "name": "Whipped cream (spray)",
+    "iconId": "whipped_cream.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-agave-syrup",
+    "name": "Agave syrup",
+    "iconId": "agave_syrup.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-date-syrup",
+    "name": "Date syrup",
+    "iconId": "date_syrup.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
     "id": "default-product-chocolate",
     "name": "Chocolate",
     "iconId": "chocolate.png",
@@ -444,20 +528,6 @@
     "id": "default-product-lemon-balm-tea",
     "name": "Lemon balm tea",
     "iconId": "herb_tea.png",
-    "categoryId": "default-category-drinks",
-    "isDefault": true
-  },
-  {
-    "id": "default-product-beer",
-    "name": "Beer",
-    "iconId": "beer.png",
-    "categoryId": "default-category-drinks",
-    "isDefault": true
-  },
-  {
-    "id": "default-product-wine",
-    "name": "Wine",
-    "iconId": "wine.png",
     "categoryId": "default-category-drinks",
     "isDefault": true
   },

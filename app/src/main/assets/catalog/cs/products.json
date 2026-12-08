@@ -119,6 +119,27 @@
     "isDefault": true
   },
   {
+    "id": "default-product-parsley",
+    "name": "Petržel",
+    "iconId": "parsley.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-coriander",
+    "name": "Koriandr",
+    "iconId": "coriander.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-celery",
+    "name": "Celer",
+    "iconId": "celery.png",
+    "categoryId": "default-category-fruits-and-vegetables",
+    "isDefault": true
+  },
+  {
     "id": "default-product-avocado",
     "name": "Avokádo",
     "iconId": "avocado.png",
@@ -147,9 +168,30 @@
     "isDefault": true
   },
   {
+    "id": "default-product-parmesan",
+    "name": "Parmazán",
+    "iconId": "parmesan.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-pecorino",
+    "name": "Pecorino",
+    "iconId": "pecorino.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
     "id": "default-product-cottage-cheese",
     "name": "Tvaroh",
     "iconId": "cottage_cheese.png",
+    "categoryId": "default-category-dairy-and-eggs",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-cream-cheese",
+    "name": "Žervé",
+    "iconId": "cream_cheese.png",
     "categoryId": "default-category-dairy-and-eggs",
     "isDefault": true
   },
@@ -357,6 +399,48 @@
     "isDefault": true
   },
   {
+    "id": "default-product-pickles",
+    "name": "Nakládané okurky",
+    "iconId": "pickles.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-olives",
+    "name": "Olivy",
+    "iconId": "olives.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-olive-oil",
+    "name": "Olivový olej",
+    "iconId": "olive_oil.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-whipped-cream",
+    "name": "Šlehačka (sprej)",
+    "iconId": "whipped_cream.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-agave-syrup",
+    "name": "Agávový sirup",
+    "iconId": "agave_syrup.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
+    "id": "default-product-date-syrup",
+    "name": "Datlový sirup",
+    "iconId": "date_syrup.png",
+    "categoryId": "default-category-pantry-and-spices",
+    "isDefault": true
+  },
+  {
     "id": "default-product-chocolate",
     "name": "Čokoláda",
     "iconId": "chocolate.png",
@@ -444,20 +528,6 @@
     "id": "default-product-lemon-balm-tea",
     "name": "Meduňka (čaj)",
     "iconId": "herb_tea.png",
-    "categoryId": "default-category-drinks",
-    "isDefault": true
-  },
-  {
-    "id": "default-product-beer",
-    "name": "Pivo",
-    "iconId": "beer.png",
-    "categoryId": "default-category-drinks",
-    "isDefault": true
-  },
-  {
-    "id": "default-product-wine",
-    "name": "Víno",
-    "iconId": "wine.png",
     "categoryId": "default-category-drinks",
     "isDefault": true
   },

@@ -138,7 +138,7 @@ class LocalCatalogSeeder @Inject constructor(
     }
 
     companion object {
-        const val CATALOG_VERSION = 3
+        const val CATALOG_VERSION = 5
         private const val ICONS_ASSET_DIR = "icons"
     }
 }
