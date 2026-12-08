@@ -6,6 +6,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.rendox.grocerygenius.database.category.CategoryEntity
 import com.rendox.grocerygenius.database.groceryicon.IconEntity
+import com.rendox.grocerygenius.database.store.StoreEntity
 
 @Entity(
     foreignKeys = [
@@ -22,11 +23,19 @@ import com.rendox.grocerygenius.database.groceryicon.IconEntity
             childColumns = ["categoryId"],
             onDelete = ForeignKey.SET_NULL,
             onUpdate = ForeignKey.CASCADE
+        ),
+        ForeignKey(
+            entity = StoreEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["preferredStoreId"],
+            onDelete = ForeignKey.SET_NULL,
+            onUpdate = ForeignKey.CASCADE
         )
     ],
     indices = [
         Index(value = ["iconFileName"]),
-        Index(value = ["categoryId"])
+        Index(value = ["categoryId"]),
+        Index(value = ["preferredStoreId"])
     ]
 )
 data class ProductEntity(
@@ -34,5 +43,6 @@ data class ProductEntity(
     val name: String,
     val isDefault: Boolean,
     val iconFileName: String?,
-    val categoryId: String?
+    val categoryId: String?,
+    val preferredStoreId: String? = null
 )

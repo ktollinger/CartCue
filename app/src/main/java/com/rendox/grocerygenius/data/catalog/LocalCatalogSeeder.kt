@@ -5,6 +5,7 @@ import com.rendox.grocerygenius.database.category.CategoryDao
 import com.rendox.grocerygenius.database.groceryicon.IconDao
 import com.rendox.grocerygenius.database.groceryicon.IconEntity
 import com.rendox.grocerygenius.database.product.ProductDao
+import com.rendox.grocerygenius.database.store.StoreDao
 import com.rendox.grocerygenius.datastore.ChangeListVersionsDataSource
 import com.rendox.grocerygenius.di.Dispatcher
 import com.rendox.grocerygenius.di.GroceryGeniusDispatchers
@@ -29,12 +30,15 @@ class LocalCatalogSeeder @Inject constructor(
     private val iconDao: IconDao,
     private val categoryDao: CategoryDao,
     private val productDao: ProductDao,
+    private val storeDao: StoreDao,
     private val changeListVersionsDataSource: ChangeListVersionsDataSource
 ) {
     private val seedMutex = Mutex()
 
     suspend fun seedIfNeeded() = withContext(ioDispatcher) {
         seedMutex.withLock {
+            val lang = Locale.getDefault().language.lowercase(Locale.ROOT)
+            seedDefaultStoresIfEmpty(lang)
             val versions = changeListVersionsDataSource.getChangeListVersions()
             val needsSeed = versions.iconVersion < CATALOG_VERSION ||
                 versions.categoryVersion < CATALOG_VERSION ||
@@ -42,7 +46,6 @@ class LocalCatalogSeeder @Inject constructor(
             if (!needsSeed) return@withLock
 
             val iconFileNames = seedIcons()
-            val lang = if (Locale.getDefault().language == "cs") "cs" else "en"
             val categoryIds = seedCategories(lang)
             seedProducts(lang)
             if (categoryIds.isNotEmpty()) {
@@ -110,8 +113,27 @@ class LocalCatalogSeeder @Inject constructor(
             ?: jsonAssetDecoder.decodeFromFile(serializer, "catalog/en/products.json")
             ?: emptyList()
         if (products.isNotEmpty()) {
-            productDao.upsertProducts(products.map { it.asEntity() })
+            val existingPreferredStores = productDao.getAllProducts()
+                .associate { it.id to it.preferredStoreId }
+            productDao.upsertProducts(
+                products.map { asset ->
+                    asset.asEntity().copy(
+                        preferredStoreId = existingPreferredStores[asset.id]
+                    )
+                }
+            )
             productDao.deleteUnusedDefaultProductsNotIn(products.map { it.id })
+        }
+    }
+
+    private suspend fun seedDefaultStoresIfEmpty(lang: String) {
+        if (storeDao.getStoreCount() > 0) return
+        val serializer = ListSerializer(StoreAsset.serializer())
+        val stores = jsonAssetDecoder.decodeFromFile(serializer, "catalog/$lang/stores.json")
+            ?: jsonAssetDecoder.decodeFromFile(serializer, "catalog/en/stores.json")
+            ?: emptyList()
+        if (stores.isNotEmpty()) {
+            storeDao.upsertStores(stores.map { it.asEntity() })
         }
     }
 

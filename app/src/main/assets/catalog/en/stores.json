@@ -1,0 +1,44 @@
+[
+  {
+    "id": "billa",
+    "name": "Billa",
+    "colorHex": "#EAB308",
+    "sortingPriority": 0
+  },
+  {
+    "id": "lidl",
+    "name": "Lidl",
+    "colorHex": "#2563EB",
+    "sortingPriority": 1
+  },
+  {
+    "id": "albert",
+    "name": "Albert",
+    "colorHex": "#0D9488",
+    "sortingPriority": 2
+  },
+  {
+    "id": "bakery",
+    "name": "Bakery",
+    "colorHex": "#D97706",
+    "sortingPriority": 3
+  },
+  {
+    "id": "kaufland",
+    "name": "Kaufland",
+    "colorHex": "#DC2626",
+    "sortingPriority": 4
+  },
+  {
+    "id": "dm",
+    "name": "dm drugstore",
+    "colorHex": "#9333EA",
+    "sortingPriority": 5
+  },
+  {
+    "id": "pharmacy",
+    "name": "Pharmacy",
+    "colorHex": "#16A34A",
+    "sortingPriority": 6
+  }
+]

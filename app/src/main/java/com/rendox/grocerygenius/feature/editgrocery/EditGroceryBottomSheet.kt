@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.rendox.grocerygenius.R
 import com.rendox.grocerygenius.feature.editgrocery.dialogs.CategoryPickerDialog
+import com.rendox.grocerygenius.feature.editgrocery.dialogs.StorePickerDialog
 import com.rendox.grocerygenius.ui.components.BottomSheetDragHandle
 import com.rendox.grocerygenius.ui.components.DeleteConfirmationDialog
 import com.rendox.grocerygenius.ui.theme.GroceryGeniusTheme
@@ -45,6 +46,7 @@ fun EditGroceryBottomSheet(
     navigateToIconPicker: (String) -> Unit
 ) = Box(modifier = modifier) {
     var categoryPickerIsVisible by remember { mutableStateOf(false) }
+    var storePickerIsVisible by remember { mutableStateOf(false) }
     var deleteProductDialogIsVisible by remember { mutableStateOf(false) }
 
     val coroutineScope = rememberCoroutineScope()
@@ -74,6 +76,7 @@ fun EditGroceryBottomSheet(
             groceryName = screenState.editGrocery?.name ?: "",
             groceryDescription = editGroceryDescription,
             clearGroceryDescriptionButtonIsShown = screenState.clearEditGroceryDescriptionButtonIsShown,
+            preferredStore = screenState.editGrocery?.preferredStore,
             onGroceryDescriptionChanged = {
                 onIntent(EditGroceryUiIntent.OnDescriptionChanged(it))
             },
@@ -86,6 +89,10 @@ fun EditGroceryBottomSheet(
             },
             onKeyboardDone = { hideBottomSheet() },
             itemDescriptionFocusRequester = itemDescriptionFocusRequester,
+            onChangeStoreClick = {
+                focusManager.clearFocus()
+                storePickerIsVisible = true
+            },
             onChangeCategoryClick = {
                 categoryPickerIsVisible = true
             },
@@ -107,6 +114,28 @@ fun EditGroceryBottomSheet(
             onDeleteProduct = {
                 deleteProductDialogIsVisible = true
             }
+        )
+    }
+
+    if (storePickerIsVisible) {
+        StorePickerDialog(
+            selectedStoreId = screenState.editGrocery?.preferredStore?.id,
+            stores = screenState.stores,
+            onStoreSelected = { store ->
+                onIntent(EditGroceryUiIntent.OnStoreSelected(store))
+                storePickerIsVisible = false
+            },
+            onCreateStore = { name, colorArgb ->
+                onIntent(EditGroceryUiIntent.OnCreateStore(name, colorArgb))
+                storePickerIsVisible = false
+            },
+            onUpdateStore = { store ->
+                onIntent(EditGroceryUiIntent.OnUpdateStore(store))
+            },
+            onDeleteStore = { storeId ->
+                onIntent(EditGroceryUiIntent.OnDeleteStore(storeId))
+            },
+            onDismissRequest = { storePickerIsVisible = false }
         )
     }
 
@@ -158,11 +187,13 @@ private fun EditGroceryBottomSheetContentPreview(
                 groceryName = "Tea",
                 groceryDescription = TextFieldValue("Green, 32 bags"),
                 clearGroceryDescriptionButtonIsShown = false,
+                preferredStore = null,
                 onGroceryDescriptionChanged = {},
                 onClearGroceryDescription = {},
                 onKeyboardDone = {},
                 onDoneButtonClick = {},
                 itemDescriptionFocusRequester = remember { FocusRequester() },
+                onChangeStoreClick = {},
                 onChangeCategoryClick = {},
                 onChangeIconClick = {},
                 productCanBeModified = productCanBeModified,

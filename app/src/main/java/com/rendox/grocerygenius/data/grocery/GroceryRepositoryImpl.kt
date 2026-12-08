@@ -41,14 +41,16 @@ class GroceryRepositoryImpl @Inject constructor(
         description: String?,
         purchased: Boolean,
         purchasedLastModified: Long,
-        isDefault: Boolean
+        isDefault: Boolean,
+        preferredStoreId: String?
     ) {
         val product = ProductEntity(
             id = productId,
             name = name,
             categoryId = categoryId,
             iconFileName = iconId,
-            isDefault = isDefault
+            isDefault = isDefault,
+            preferredStoreId = preferredStoreId
         )
         val grocery = GroceryEntity(
             productId = productId,

@@ -8,5 +8,9 @@ data class CombinedProduct(
     val categoryId: String?,
     val categoryName: String?,
     val categorySortingPriority: Long?,
-    val isDefault: Boolean
+    val isDefault: Boolean,
+    val preferredStoreId: String?,
+    val preferredStoreName: String?,
+    val preferredStoreColorArgb: Int?,
+    val preferredStoreSortingPriority: Long?
 )

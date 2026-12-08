@@ -55,6 +55,13 @@ class ProductRepositoryImpl @Inject constructor(
         productDao.updateProductIcon(productId, iconId)
     }
 
+    override suspend fun updateProductPreferredStore(
+        productId: String,
+        storeId: String?
+    ) {
+        productDao.updateProductPreferredStore(productId, storeId)
+    }
+
     override suspend fun deleteProductById(productId: String) {
         productDao.deleteProductById(productId)
     }

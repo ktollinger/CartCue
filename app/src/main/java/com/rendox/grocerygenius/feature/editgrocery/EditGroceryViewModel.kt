@@ -11,8 +11,10 @@ import androidx.lifecycle.viewModelScope
 import com.rendox.grocerygenius.data.category.CategoryRepository
 import com.rendox.grocerygenius.data.grocery.GroceryRepository
 import com.rendox.grocerygenius.data.product.ProductRepository
+import com.rendox.grocerygenius.data.store.StoreRepository
 import com.rendox.grocerygenius.model.Category
 import com.rendox.grocerygenius.model.CompoundGroceryId
+import com.rendox.grocerygenius.model.Store
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.UUID
 import javax.inject.Inject
@@ -31,6 +33,7 @@ import kotlinx.coroutines.launch
 @HiltViewModel
 class EditGroceryViewModel @Inject constructor(
     categoryRepository: CategoryRepository,
+    private val storeRepository: StoreRepository,
     private val groceryRepository: GroceryRepository,
     private val productRepository: ProductRepository
 ) : ViewModel() {
@@ -64,6 +67,18 @@ class EditGroceryViewModel @Inject constructor(
                     }
                 }
         }
+        viewModelScope.launch {
+            storeRepository.getAllStores().collectLatest { stores ->
+                _uiStateFlow.update { state ->
+                    val currentStoreId = state.editGrocery?.preferredStore?.id
+                    val updatedStore = stores.find { it.id == currentStoreId }
+                    state.copy(
+                        stores = stores,
+                        editGrocery = state.editGrocery?.copy(preferredStore = updatedStore)
+                    )
+                }
+            }
+        }
     }
 
     fun onIntent(intent: EditGroceryUiIntent) = when (intent) {
@@ -78,6 +93,18 @@ class EditGroceryViewModel @Inject constructor(
 
         is EditGroceryUiIntent.OnCustomCategorySelected ->
             onCategorySelected(null)
+
+        is EditGroceryUiIntent.OnStoreSelected ->
+            onStoreSelected(intent.store)
+
+        is EditGroceryUiIntent.OnCreateStore ->
+            onCreateStore(intent.name, intent.colorArgb)
+
+        is EditGroceryUiIntent.OnUpdateStore ->
+            onUpdateStore(intent.store)
+
+        is EditGroceryUiIntent.OnDeleteStore ->
+            onDeleteStore(intent.storeId)
 
         is EditGroceryUiIntent.OnRemoveGroceryFromList ->
             onRemoveGroceryFromList()
@@ -109,7 +136,8 @@ class EditGroceryViewModel @Inject constructor(
                         description = grocery.description,
                         purchased = grocery.purchased,
                         purchasedLastModified = grocery.purchasedLastModified,
-                        isDefault = false
+                        isDefault = false,
+                        preferredStoreId = grocery.preferredStore?.id
                     )
                     groceryRepository.removeGroceryFromList(
                         productId = compoundGroceryId.productId,
@@ -130,6 +158,53 @@ class EditGroceryViewModel @Inject constructor(
                 uiState.copy(
                     editGrocery = uiState.editGrocery?.copy(category = category)
                 )
+            }
+        }
+    }
+
+    private fun onStoreSelected(store: Store?) {
+        viewModelScope.launch {
+            compoundGroceryIdFlow.value?.let { compoundGroceryId ->
+                productRepository.updateProductPreferredStore(
+                    productId = compoundGroceryId.productId,
+                    storeId = store?.id
+                )
+            }
+            _uiStateFlow.update { uiState ->
+                uiState.copy(
+                    editGrocery = uiState.editGrocery?.copy(preferredStore = store)
+                )
+            }
+        }
+    }
+
+    private fun onCreateStore(
+        name: String,
+        colorArgb: Int
+    ) {
+        viewModelScope.launch {
+            val createdStore = storeRepository.createStore(name, colorArgb)
+            onStoreSelected(createdStore)
+        }
+    }
+
+    private fun onUpdateStore(store: Store) {
+        viewModelScope.launch {
+            storeRepository.updateStore(store)
+        }
+    }
+
+    private fun onDeleteStore(storeId: String) {
+        viewModelScope.launch {
+            storeRepository.deleteStoreById(storeId)
+            _uiStateFlow.update { uiState ->
+                if (uiState.editGrocery?.preferredStore?.id == storeId) {
+                    uiState.copy(
+                        editGrocery = uiState.editGrocery.copy(preferredStore = null)
+                    )
+                } else {
+                    uiState
+                }
             }
         }
     }

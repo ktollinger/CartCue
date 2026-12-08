@@ -6,6 +6,7 @@
     <string name="grocery_list_name_text_field_placeholder">Enter a name</string>
     <string name="shopping_done_title">Shopping done!</string>
     <string name="empty_grocery_list_title">Add your first items!</string>
+    <string name="store_filter_all">All</string>
     <!-- AddGrocery -->
     <string name="add_grocery_search_field_placeholder_collapsed">Add an item</string>
     <string name="add_grocery_search_field_placeholder_expanded">e.g. butter</string>
@@ -17,6 +18,16 @@
     <string name="edit_grocery_item_description_placeholder">Quantity, description</string>
     <string name="edit_grocery_change_icon_button_title">Change icon</string>
     <string name="edit_grocery_change_category_button_title">Change category</string>
+    <string name="edit_grocery_preferred_store_label">Preferred store</string>
+    <string name="edit_grocery_no_store">No store</string>
+    <string name="select_store_dialog_title">Choose store</string>
+    <string name="add_store_button_title">Add store</string>
+    <string name="add_store_dialog_title">New store</string>
+    <string name="edit_store_dialog_title">Edit store</string>
+    <string name="store_name_placeholder">Store name</string>
+    <string name="store_color_label">Color</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
     <string name="edit_grocery_remove_item_button_title">Remove item from the list</string>
     <string name="edit_grocery_delete_grocery_button_title">Delete custom item</string>
     <string name="select_category_dialog_title">Choose category</string>

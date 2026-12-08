@@ -18,5 +18,9 @@ interface ProductRepository {
         productId: String,
         iconId: String?
     )
+    suspend fun updateProductPreferredStore(
+        productId: String,
+        storeId: String?
+    )
     suspend fun deleteProductById(productId: String)
 }

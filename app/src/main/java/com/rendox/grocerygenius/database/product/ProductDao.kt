@@ -30,10 +30,15 @@ abstract class ProductDao {
         category.id as categoryId,
         category.name as categoryName,
         category.sortingPriority as categorySortingPriority,
-        product.isDefault
+        product.isDefault,
+        store.id as preferredStoreId,
+        store.name as preferredStoreName,
+        store.colorArgb as preferredStoreColorArgb,
+        store.sortingPriority as preferredStoreSortingPriority
         FROM ProductEntity product
         LEFT JOIN CategoryEntity category ON product.categoryId = category.id
         LEFT JOIN IconEntity icon ON product.iconFileName = icon.uniqueFileName
+        LEFT JOIN StoreEntity store ON product.preferredStoreId = store.id
         WHERE product.id = :productId
         """
     )
@@ -49,10 +54,15 @@ abstract class ProductDao {
             category.id as categoryId,
             category.name as categoryName,
             category.sortingPriority as categorySortingPriority,
-            product.isDefault
+            product.isDefault,
+            store.id as preferredStoreId,
+            store.name as preferredStoreName,
+            store.colorArgb as preferredStoreColorArgb,
+            store.sortingPriority as preferredStoreSortingPriority
         FROM ProductEntity product
         LEFT JOIN CategoryEntity category ON product.categoryId = category.id
         LEFT JOIN IconEntity icon ON product.iconFileName = icon.uniqueFileName
+        LEFT JOIN StoreEntity store ON product.preferredStoreId = store.id
         WHERE product.categoryId = :categoryId
     """
     )
@@ -68,10 +78,15 @@ abstract class ProductDao {
             category.id as categoryId,
             category.name as categoryName,
             category.sortingPriority as categorySortingPriority,
-            product.isDefault
+            product.isDefault,
+            store.id as preferredStoreId,
+            store.name as preferredStoreName,
+            store.colorArgb as preferredStoreColorArgb,
+            store.sortingPriority as preferredStoreSortingPriority
         FROM ProductEntity product
         LEFT JOIN CategoryEntity category ON product.categoryId = category.id
         LEFT JOIN IconEntity icon ON product.iconFileName = icon.uniqueFileName
+        LEFT JOIN StoreEntity store ON product.preferredStoreId = store.id
         WHERE product.categoryId IS NULL
     """
     )
@@ -95,10 +110,15 @@ abstract class ProductDao {
             category.id as categoryId,
             category.name as categoryName,
             category.sortingPriority as categorySortingPriority,
-            product.isDefault
+            product.isDefault,
+            store.id as preferredStoreId,
+            store.name as preferredStoreName,
+            store.colorArgb as preferredStoreColorArgb,
+            store.sortingPriority as preferredStoreSortingPriority
         FROM ProductEntity product
         LEFT JOIN CategoryEntity category ON product.categoryId = category.id
         LEFT JOIN IconEntity icon ON product.iconFileName = icon.uniqueFileName
+        LEFT JOIN StoreEntity store ON product.preferredStoreId = store.id
         WHERE LOWER(product.name) LIKE LOWER(:name)
     """
     )
@@ -134,10 +154,15 @@ abstract class ProductDao {
             category.id as categoryId,
             category.name as categoryName,
             category.sortingPriority as categorySortingPriority,
-            product.isDefault
+            product.isDefault,
+            store.id as preferredStoreId,
+            store.name as preferredStoreName,
+            store.colorArgb as preferredStoreColorArgb,
+            store.sortingPriority as preferredStoreSortingPriority
             FROM ProductEntity product
             LEFT JOIN CategoryEntity category ON product.categoryId = category.id
             LEFT JOIN IconEntity icon ON product.iconFileName = icon.uniqueFileName
+            LEFT JOIN StoreEntity store ON product.preferredStoreId = store.id
             WHERE $searchCondition
             GROUP BY icon.uniqueFileName
             ORDER BY $orderCondition DESC, LENGTH(product.name) ASC
@@ -158,6 +183,12 @@ abstract class ProductDao {
     abstract suspend fun updateProductIcon(
         productId: String,
         iconId: String?
+    )
+
+    @Query("UPDATE ProductEntity SET preferredStoreId = :storeId WHERE id = :productId")
+    abstract suspend fun updateProductPreferredStore(
+        productId: String,
+        storeId: String?
     )
 
     @Query("DELETE FROM ProductEntity WHERE id = :productId")
@@ -191,10 +222,15 @@ abstract class ProductDao {
             category.id as categoryId,
             category.name as categoryName,
             category.sortingPriority as categorySortingPriority,
-            product.isDefault
+            product.isDefault,
+            store.id as preferredStoreId,
+            store.name as preferredStoreName,
+            store.colorArgb as preferredStoreColorArgb,
+            store.sortingPriority as preferredStoreSortingPriority
         FROM ProductEntity product
         LEFT JOIN CategoryEntity category ON product.categoryId = category.id
         LEFT JOIN IconEntity icon ON product.iconFileName = icon.uniqueFileName
+        LEFT JOIN StoreEntity store ON product.preferredStoreId = store.id
         """
     )
     abstract suspend fun getAllProducts(): List<CombinedProduct>
@@ -209,11 +245,16 @@ abstract class ProductDao {
             category.id as categoryId,
             category.name as categoryName,
             category.sortingPriority as categorySortingPriority,
-            product.isDefault
+            product.isDefault,
+            store.id as preferredStoreId,
+            store.name as preferredStoreName,
+            store.colorArgb as preferredStoreColorArgb,
+            store.sortingPriority as preferredStoreSortingPriority
         FROM ProductEntity product
         INNER JOIN GroceryEntity grocery ON product.id = grocery.productId
         LEFT JOIN CategoryEntity category ON product.categoryId = category.id
         LEFT JOIN IconEntity icon ON product.iconFileName = icon.uniqueFileName
+        LEFT JOIN StoreEntity store ON product.preferredStoreId = store.id
         GROUP BY product.id
         ORDER BY COUNT(grocery.productId) DESC, MAX(grocery.purchasedLastModified) DESC
         LIMIT :limit

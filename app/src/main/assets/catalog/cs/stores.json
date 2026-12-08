@@ -1,0 +1,44 @@
+[
+  {
+    "id": "billa",
+    "name": "Billa",
+    "colorHex": "#EAB308",
+    "sortingPriority": 0
+  },
+  {
+    "id": "lidl",
+    "name": "Lidl",
+    "colorHex": "#2563EB",
+    "sortingPriority": 1
+  },
+  {
+    "id": "albert",
+    "name": "Albert",
+    "colorHex": "#0D9488",
+    "sortingPriority": 2
+  },
+  {
+    "id": "bakery",
+    "name": "Pekárna Kabát",
+    "colorHex": "#D97706",
+    "sortingPriority": 3
+  },
+  {
+    "id": "kaufland",
+    "name": "Kaufland",
+    "colorHex": "#DC2626",
+    "sortingPriority": 4
+  },
+  {
+    "id": "dm",
+    "name": "dm drogerie",
+    "colorHex": "#9333EA",
+    "sortingPriority": 5
+  },
+  {
+    "id": "pharmacy",
+    "name": "Lékárna",
+    "colorHex": "#16A34A",
+    "sortingPriority": 6
+  }
+]

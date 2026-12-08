@@ -5,6 +5,7 @@
     <string name="grocery_list_name_text_field_placeholder">Název seznamu</string>
     <string name="shopping_done_title">Nákup hotový!</string>
     <string name="empty_grocery_list_title">Přidejte první položky!</string>
+    <string name="store_filter_all">Vše</string>
     <!-- AddGrocery -->
     <string name="add_grocery_search_field_placeholder_collapsed">Přidat položku</string>
     <string name="add_grocery_search_field_placeholder_expanded">např. máslo</string>
@@ -16,6 +17,16 @@
     <string name="edit_grocery_item_description_placeholder">Množství, poznámka</string>
     <string name="edit_grocery_change_icon_button_title">Změnit ikonu</string>
     <string name="edit_grocery_change_category_button_title">Změnit kategorii</string>
+    <string name="edit_grocery_preferred_store_label">Preferovaný obchod</string>
+    <string name="edit_grocery_no_store">Bez obchodu</string>
+    <string name="select_store_dialog_title">Vyberte obchod</string>
+    <string name="add_store_button_title">Přidat obchod</string>
+    <string name="add_store_dialog_title">Nový obchod</string>
+    <string name="edit_store_dialog_title">Upravit obchod</string>
+    <string name="store_name_placeholder">Název obchodu</string>
+    <string name="store_color_label">Barva</string>
+    <string name="save">Uložit</string>
+    <string name="cancel">Zrušit</string>
     <string name="edit_grocery_remove_item_button_title">Odebrat položku ze seznamu</string>
     <string name="edit_grocery_delete_grocery_button_title">Smazat vlastní položku</string>
     <string name="select_category_dialog_title">Vyberte kategorii</string>

@@ -1,9 +1,12 @@
 package com.rendox.grocerygenius.ui.components.grocerylist
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -36,13 +39,24 @@ fun GroceryGridItem(
     groceryName: String,
     groceryDescription: String?,
     iconFile: File?,
-    color: Color
+    color: Color,
+    storeAccentColor: Color? = null
 ) {
     Surface(
         modifier = modifier.testTag("GroceryGridItem"),
         color = color
     ) {
-        BoxWithConstraints(modifier = Modifier.padding(8.dp)) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            if (storeAccentColor != null) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(3.5.dp)
+                        .background(storeAccentColor)
+                        .align(Alignment.TopCenter)
+                )
+            }
+            BoxWithConstraints(modifier = Modifier.padding(8.dp)) {
             val boxWithConstraintsScope = this
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -103,6 +117,7 @@ fun GroceryGridItem(
             }
         }
     }
+}
 }
 
 fun Modifier.groceryGridItemCornerRounding(

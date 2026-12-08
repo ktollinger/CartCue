@@ -23,7 +23,8 @@ interface GroceryRepository {
         description: String?,
         purchased: Boolean = false,
         purchasedLastModified: Long = System.currentTimeMillis(),
-        isDefault: Boolean = false
+        isDefault: Boolean = false,
+        preferredStoreId: String? = null
     )
 
     fun getGroceriesFromList(listId: String): Flow<List<Grocery>>

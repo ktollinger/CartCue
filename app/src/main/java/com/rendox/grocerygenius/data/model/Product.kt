@@ -5,13 +5,15 @@ import com.rendox.grocerygenius.database.product.ProductEntity
 import com.rendox.grocerygenius.model.Category
 import com.rendox.grocerygenius.model.IconReference
 import com.rendox.grocerygenius.model.Product
+import com.rendox.grocerygenius.model.Store
 
 fun Product.asEntity() = ProductEntity(
     id = id,
     name = name,
     categoryId = category?.id,
     iconFileName = icon?.uniqueFileName,
-    isDefault = isDefault
+    isDefault = isDefault,
+    preferredStoreId = preferredStore?.id
 )
 
 fun CombinedProduct.asExternalModel() = Product(
@@ -19,7 +21,8 @@ fun CombinedProduct.asExternalModel() = Product(
     name = name,
     icon = icon,
     category = category,
-    isDefault = isDefault
+    isDefault = isDefault,
+    preferredStore = preferredStore
 )
 
 val CombinedProduct.icon
@@ -41,6 +44,21 @@ val CombinedProduct.category
             id = categoryId,
             name = categoryName,
             sortingPriority = categorySortingPriority
+        )
+
+        else -> null
+    }
+
+val CombinedProduct.preferredStore
+    get() = when {
+        preferredStoreId != null &&
+            preferredStoreName != null &&
+            preferredStoreColorArgb != null &&
+            preferredStoreSortingPriority != null -> Store(
+            id = preferredStoreId,
+            name = preferredStoreName,
+            colorArgb = preferredStoreColorArgb,
+            sortingPriority = preferredStoreSortingPriority
         )
 
         else -> null

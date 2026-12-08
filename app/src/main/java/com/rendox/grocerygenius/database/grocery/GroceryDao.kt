@@ -26,11 +26,16 @@ interface GroceryDao {
             category.name as categoryName,
             category.sortingPriority as categorySortingPriority,
             grocery.purchasedLastModified,
-            product.isDefault as productIsDefault
+            product.isDefault as productIsDefault,
+            store.id as preferredStoreId,
+            store.name as preferredStoreName,
+            store.colorArgb as preferredStoreColorArgb,
+            store.sortingPriority as preferredStoreSortingPriority
         FROM GroceryEntity grocery
         INNER JOIN ProductEntity product ON grocery.productId = product.id
         LEFT JOIN CategoryEntity category ON product.categoryId = category.id
         LEFT JOIN IconEntity icon ON product.iconFileName = icon.uniqueFileName
+        LEFT JOIN StoreEntity store ON product.preferredStoreId = store.id
         WHERE grocery.groceryListId = :listId
     """
     )
@@ -49,11 +54,16 @@ interface GroceryDao {
             category.name as categoryName,
             category.sortingPriority as categorySortingPriority,
             grocery.purchasedLastModified,
-            product.isDefault as productIsDefault
+            product.isDefault as productIsDefault,
+            store.id as preferredStoreId,
+            store.name as preferredStoreName,
+            store.colorArgb as preferredStoreColorArgb,
+            store.sortingPriority as preferredStoreSortingPriority
         FROM GroceryEntity grocery
         INNER JOIN ProductEntity product ON grocery.productId = product.id
         LEFT JOIN CategoryEntity category ON product.categoryId = category.id
         LEFT JOIN IconEntity icon ON product.iconFileName = icon.uniqueFileName
+        LEFT JOIN StoreEntity store ON product.preferredStoreId = store.id
         WHERE grocery.productId = :productId AND grocery.groceryListId = :listId
     """
     )

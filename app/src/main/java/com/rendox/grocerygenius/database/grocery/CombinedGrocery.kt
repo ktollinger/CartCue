@@ -11,5 +11,9 @@ data class CombinedGrocery(
     val categoryName: String?,
     val categorySortingPriority: Long?,
     val purchasedLastModified: Long,
-    val productIsDefault: Boolean
+    val productIsDefault: Boolean,
+    val preferredStoreId: String?,
+    val preferredStoreName: String?,
+    val preferredStoreColorArgb: Int?,
+    val preferredStoreSortingPriority: Long?
 )

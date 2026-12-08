@@ -12,6 +12,8 @@ import com.rendox.grocerygenius.database.grocerylist.GroceryListDao
 import com.rendox.grocerygenius.database.grocerylist.GroceryListEntity
 import com.rendox.grocerygenius.database.product.ProductDao
 import com.rendox.grocerygenius.database.product.ProductEntity
+import com.rendox.grocerygenius.database.store.StoreDao
+import com.rendox.grocerygenius.database.store.StoreEntity
 
 @Database(
     entities = [
@@ -19,9 +21,10 @@ import com.rendox.grocerygenius.database.product.ProductEntity
         GroceryEntity::class,
         GroceryListEntity::class,
         ProductEntity::class,
-        IconEntity::class
+        IconEntity::class,
+        StoreEntity::class
     ],
-    version = 1
+    version = 2
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun categoryDao(): CategoryDao
@@ -29,4 +32,5 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun groceryListDao(): GroceryListDao
     abstract fun productDao(): ProductDao
     abstract fun iconDao(): IconDao
+    abstract fun storeDao(): StoreDao
 }

@@ -15,6 +15,7 @@ import com.rendox.grocerygenius.data.userpreferences.UserPreferencesRepository
 import com.rendox.grocerygenius.di.Dispatcher
 import com.rendox.grocerygenius.di.GroceryGeniusDispatchers
 import com.rendox.grocerygenius.model.Grocery
+import com.rendox.grocerygenius.model.Store
 import com.rendox.grocerygenius.ui.components.grocerylist.GroceryGroup
 import com.rendox.grocerygenius.ui.helpers.UiEvent
 import dagger.assisted.Assisted
@@ -26,6 +27,7 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
@@ -69,6 +71,15 @@ class GroceryListViewModel @AssistedInject constructor(
     private val _scrollUpEventFlow = MutableStateFlow<UiEvent<Unit>?>(null)
     val scrollUpEventFlow = _scrollUpEventFlow.asStateFlow()
 
+    private val _selectedStoreFilterIdFlow = MutableStateFlow<String?>(null)
+    val selectedStoreFilterIdFlow = _selectedStoreFilterIdFlow.asStateFlow()
+
+    private val _storeFilterSummariesFlow = MutableStateFlow<List<StoreFilterSummary>>(emptyList())
+    val storeFilterSummariesFlow = _storeFilterSummariesFlow.asStateFlow()
+
+    private val _totalUnpurchasedCountFlow = MutableStateFlow(0)
+    val totalUnpurchasedCountFlow = _totalUnpurchasedCountFlow.asStateFlow()
+
     init {
         viewModelScope.launch {
             userPreferencesRepository.updateLastOpenedListId(openedGroceryListId)
@@ -91,13 +102,42 @@ class GroceryListViewModel @AssistedInject constructor(
                 }
         }
         viewModelScope.launch {
-            groceriesInList
-                .map { groceries ->
-                    groceries
-                        .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
-                        .groupBy { it.purchased }
-                        .toSortedMap()
+            combine(groceriesInList, _selectedStoreFilterIdFlow) { groceries, selectedStoreId ->
+                val unpurchased = groceries.filter { !it.purchased }
+                _totalUnpurchasedCountFlow.update { unpurchased.size }
+
+                val summaries = unpurchased
+                    .mapNotNull { it.preferredStore }
+                    .groupingBy { it }
+                    .eachCount()
+                    .map { (store, count) -> StoreFilterSummary(store, count) }
+                    .sortedWith(
+                        compareBy<StoreFilterSummary> { it.store.sortingPriority }
+                            .thenBy(String.CASE_INSENSITIVE_ORDER) { it.store.name }
+                    )
+                _storeFilterSummariesFlow.update { summaries }
+
+                val effectiveStoreId = if (
+                    selectedStoreId != null &&
+                    summaries.none { it.store.id == selectedStoreId }
+                ) {
+                    _selectedStoreFilterIdFlow.update { null }
+                    null
+                } else {
+                    selectedStoreId
                 }
+
+                val filteredGroceries = if (effectiveStoreId != null) {
+                    groceries.filter { it.preferredStore?.id == effectiveStoreId }
+                } else {
+                    groceries
+                }
+
+                filteredGroceries
+                    .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
+                    .groupBy { it.purchased }
+                    .toSortedMap()
+            }
                 .onEach { groups ->
                     val groceryListPurchaseState = when {
                         groups.isEmpty() -> GroceryListPurchaseState.LIST_IS_EMPTY
@@ -156,6 +196,11 @@ class GroceryListViewModel @AssistedInject constructor(
 
         is GroceryListsUiIntent.OnEditGroceryListToggle ->
             onEditGroceryListToggle(intent.editModeIsEnabled)
+
+        is GroceryListsUiIntent.OnStoreFilterClick ->
+            _selectedStoreFilterIdFlow.update { current ->
+                if (intent.storeId == null || current == intent.storeId) null else intent.storeId
+            }
     }
 
     private fun toggleItemPurchased(item: Grocery) {
@@ -206,3 +251,8 @@ class GroceryListViewModel @AssistedInject constructor(
         fun create(openedGroceryListId: String): GroceryListViewModel
     }
 }
+
+data class StoreFilterSummary(
+    val store: Store,
+    val unpurchasedCount: Int
+)

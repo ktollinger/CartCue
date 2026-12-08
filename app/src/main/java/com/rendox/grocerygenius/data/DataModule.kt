@@ -10,6 +10,8 @@ import com.rendox.grocerygenius.data.icons.IconRepository
 import com.rendox.grocerygenius.data.icons.IconRepositoryImpl
 import com.rendox.grocerygenius.data.product.ProductRepository
 import com.rendox.grocerygenius.data.product.ProductRepositoryImpl
+import com.rendox.grocerygenius.data.store.StoreRepository
+import com.rendox.grocerygenius.data.store.StoreRepositoryImpl
 import com.rendox.grocerygenius.data.userpreferences.UserPreferencesRepository
 import com.rendox.grocerygenius.data.userpreferences.UserPreferencesRepositoryImpl
 import dagger.Binds
@@ -41,6 +43,10 @@ abstract class DataModule {
     @Binds
     @Singleton
     abstract fun bindIconRepository(iconRepositoryImpl: IconRepositoryImpl): IconRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindStoreRepository(storeRepositoryImpl: StoreRepositoryImpl): StoreRepository
 
     @Binds
     @Singleton

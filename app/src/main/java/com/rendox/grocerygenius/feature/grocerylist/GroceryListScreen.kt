@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -30,12 +31,16 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
@@ -46,6 +51,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.BottomSheetScaffoldState
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -68,8 +74,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -133,6 +142,9 @@ fun GroceryListRoute(
         .collectAsStateWithLifecycle()
     val groceryListPurchaseState by groceryListViewModel.groceryListPurchaseStateFlow.collectAsStateWithLifecycle()
     val scrollUpEvent by groceryListViewModel.scrollUpEventFlow.collectAsStateWithLifecycle()
+    val storeFilterSummaries by groceryListViewModel.storeFilterSummariesFlow.collectAsStateWithLifecycle()
+    val selectedStoreFilterId by groceryListViewModel.selectedStoreFilterIdFlow.collectAsStateWithLifecycle()
+    val totalUnpurchasedCount by groceryListViewModel.totalUnpurchasedCountFlow.collectAsStateWithLifecycle()
 
     ObserveUiEvent(closeGroceryListScreenEvent) {
         navigateBack()
@@ -180,7 +192,10 @@ fun GroceryListRoute(
         onAddGroceryUiIntent = addGroceryViewModel::onIntent,
         addGroceryUiState = addGroceryUiState,
         groceryListEditModeIsEnabled = groceryListEditModeIsEnabled,
-        groceryListPurchaseState = groceryListPurchaseState
+        groceryListPurchaseState = groceryListPurchaseState,
+        storeFilterSummaries = storeFilterSummaries,
+        selectedStoreFilterId = selectedStoreFilterId,
+        totalUnpurchasedCount = totalUnpurchasedCount
     )
 
     val editGroceryId = editGroceryIdState.value
@@ -227,6 +242,9 @@ private fun GroceryListScreen(
     scrimIsShown: Boolean = false,
     toolbarIsHidden: Boolean = false,
     groceryListPurchaseState: GroceryListPurchaseState,
+    storeFilterSummaries: List<StoreFilterSummary> = emptyList(),
+    selectedStoreFilterId: String? = null,
+    totalUnpurchasedCount: Int = 0,
     scrollUpEvent: UiEvent<Unit>? = null,
     navigateBack: () -> Unit = {},
     onGroceryListUiIntent: (GroceryListsUiIntent) -> Unit = {},
@@ -353,6 +371,20 @@ private fun GroceryListScreen(
                     onGroceryListUiIntent(GroceryListsUiIntent.OnEditGroceryListToggle(it))
                 }
             )
+
+            if (storeFilterSummaries.isNotEmpty() && !toolbarIsHidden) {
+                StoreFilterBar(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 8.dp),
+                    storeSummaries = storeFilterSummaries,
+                    selectedStoreId = selectedStoreFilterId,
+                    totalUnpurchasedCount = totalUnpurchasedCount,
+                    onStoreFilterClick = { storeId ->
+                        onGroceryListUiIntent(GroceryListsUiIntent.OnStoreFilterClick(storeId))
+                    }
+                )
+            }
 
             if (groceryGroups != null) {
                 GroceryGrid(
@@ -563,6 +595,26 @@ private fun GroceryGrid(
         modifier = modifier,
         groceryGroups = groceryGroups,
         groceryItem = { grocery ->
+            val isDarkTheme = MaterialTheme.colorScheme.background.luminance() < 0.5f
+            val baseItemColor = MaterialTheme.colorScheme.groceryListItemColors.defaultBackgroundColor
+            val storeColor = grocery.preferredStore?.let { Color(it.colorArgb) }
+            val tileColor = when {
+                grocery.purchased ->
+                    MaterialTheme.colorScheme.groceryListItemColors.purchasedBackgroundColor
+
+                storeColor != null ->
+                    storeColor
+                        .copy(alpha = if (isDarkTheme) 0.24f else 0.18f)
+                        .compositeOver(MaterialTheme.colorScheme.surfaceContainerHigh)
+
+                else -> baseItemColor
+            }
+            val accentStripColor = when {
+                storeColor == null -> null
+                grocery.purchased -> storeColor.copy(alpha = 0.4f)
+                else -> storeColor
+            }
+
             GroceryGridItem(
                 modifier = Modifier
                     .fillMaxSize()
@@ -572,11 +624,8 @@ private fun GroceryGrid(
                     ),
                 groceryName = grocery.name,
                 groceryDescription = grocery.description,
-                color = if (grocery.purchased) {
-                    MaterialTheme.colorScheme.groceryListItemColors.purchasedBackgroundColor
-                } else {
-                    MaterialTheme.colorScheme.groceryListItemColors.defaultBackgroundColor
-                },
+                color = tileColor,
+                storeAccentColor = accentStripColor,
                 iconFile = remember(grocery.icon?.filePath) {
                     grocery.icon?.filePath?.let { filePath ->
                         File(context.filesDir, filePath)
@@ -594,6 +643,58 @@ private fun GroceryGrid(
         groceryListPurchaseState = groceryListPurchaseState,
         additionalItems = {}
     )
+}
+
+@Composable
+private fun StoreFilterBar(
+    modifier: Modifier = Modifier,
+    storeSummaries: List<StoreFilterSummary>,
+    selectedStoreId: String?,
+    totalUnpurchasedCount: Int,
+    onStoreFilterClick: (String?) -> Unit
+) {
+    LazyRow(
+        modifier = modifier,
+        contentPadding = PaddingValues(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        item(key = "all-stores") {
+            FilterChip(
+                selected = selectedStoreId == null,
+                onClick = { onStoreFilterClick(null) },
+                label = {
+                    Text(
+                        text = "${stringResource(R.string.store_filter_all)} $totalUnpurchasedCount",
+                        maxLines = 1
+                    )
+                }
+            )
+        }
+        items(
+            items = storeSummaries,
+            key = { it.store.id }
+        ) { summary ->
+            FilterChip(
+                selected = selectedStoreId == summary.store.id,
+                onClick = { onStoreFilterClick(summary.store.id) },
+                leadingIcon = {
+                    Box(
+                        modifier = Modifier
+                            .size(10.dp)
+                            .clip(CircleShape)
+                            .background(Color(summary.store.colorArgb))
+                    )
+                },
+                label = {
+                    Text(
+                        text = "${summary.store.name} ${summary.unpurchasedCount}",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            )
+        }
+    }
 }
 
 val sampleGroceryGroups = listOf(
